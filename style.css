@@ -56,3 +56,122 @@ Text Domain: ali
 		scroll-behavior: auto !important;
 	}
 }
+
+/* ---------- Header ---------- */
+
+.ali-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	border-bottom: 1px solid #E3E6EA;
+	background: var(--wp--preset--color--base);
+}
+
+@media (min-width: 601px) {
+	.admin-bar .ali-site-header {
+		top: var(--wp-admin--admin-bar--height, 0px);
+	}
+}
+
+.ali-header a {
+	text-decoration: none;
+}
+
+.ali-header a:hover,
+.ali-header .wp-block-navigation-item__content:hover {
+	text-decoration: underline;
+}
+
+/* Comfortable touch targets (44px) in the menu. */
+.ali-header .wp-block-navigation-item__content,
+.ali-header .wp-block-navigation-submenu__toggle {
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+}
+
+.ali-header .wp-block-navigation__submenu-container {
+	border: 1px solid #E3E6EA;
+	border-radius: 8px;
+	padding: var(--wp--preset--spacing--10) 0;
+	min-width: 16rem;
+}
+
+.ali-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.25rem 1rem;
+}
+
+.ali-lang [aria-current] {
+	font-weight: 800;
+}
+
+/* ---------- Footer ---------- */
+
+.ali-footer .wp-block-site-title a {
+	color: var(--wp--preset--color--base);
+}
+
+.ali-footer__menu {
+	list-style: none;
+	padding-left: 0;
+}
+
+.ali-footer__menu li {
+	padding: 0.2rem 0;
+}
+
+.ali-footer__rule.wp-block-separator {
+	border: 0;
+	border-top: 1px solid rgb(255 255 255 / 0.3);
+	margin-block: var(--wp--preset--spacing--40);
+}
+
+/* ---------- Cards (Query Loops) ---------- */
+
+.ali-card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	border-radius: 16px;
+	overflow: hidden;
+	background: var(--ali-cat, var(--wp--preset--color--surface));
+}
+
+.ali-card .wp-block-post-featured-image {
+	margin: 0;
+}
+
+.ali-card__body {
+	padding: var(--wp--preset--spacing--40);
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+}
+
+.ali-card__body > * {
+	margin: 0;
+}
+
+.ali-card .wp-block-post-title a {
+	text-decoration: none;
+}
+
+.ali-card .wp-block-post-title a:hover {
+	text-decoration: underline;
+}
+
+/* Category label: navy pill over the pastel card. */
+.ali-label a {
+	display: inline-block;
+	padding: 0.15rem 0.6rem;
+	border: 1.5px solid currentColor;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.ali-label .wp-block-post-terms__separator {
+	display: none;
+}
