@@ -175,3 +175,113 @@ Text Domain: ali
 .ali-label .wp-block-post-terms__separator {
 	display: none;
 }
+
+/* ---------- Home ---------- */
+
+.ali-eyebrow {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* 1. Projet à la une: image + panel in the category colour. */
+.ali-featured__card {
+	margin: 0;
+	border-radius: 20px;
+	overflow: hidden;
+	background: var(--ali-cat, var(--wp--preset--color--surface));
+}
+
+.ali-featured__card .wp-block-post-featured-image {
+	margin: 0;
+	height: 100%;
+}
+
+.ali-featured__text > * + * {
+	margin-block-start: var(--wp--preset--spacing--20);
+}
+
+.ali-featured__text .wp-block-post-title a {
+	text-decoration: none;
+}
+
+/* "Voir le projet" read-more styled as the theme button. */
+.ali-button.wp-block-read-more {
+	display: inline-block;
+	margin-top: var(--wp--preset--spacing--30);
+	padding: 0.75rem 1.5rem;
+	border: 2px solid var(--wp--preset--color--navy);
+	border-radius: 999px;
+	background: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--base);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.ali-button.wp-block-read-more:hover {
+	background: transparent;
+	color: var(--wp--preset--color--navy);
+}
+
+/* 2. Video slot: keeps its 16:9 space until a video is added. */
+.ali-video:not(:has(video, iframe)) {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	aspect-ratio: 16 / 9;
+	border-radius: 16px;
+	background: var(--wp--preset--color--surface);
+	border: 2px dashed #9AA2AE;
+	padding: var(--wp--preset--spacing--30);
+}
+
+.ali-video video {
+	border-radius: 16px;
+}
+
+/* 3. Banner */
+.ali-banner__text {
+	font-weight: 800;
+	max-width: 32ch;
+	margin-inline: auto !important;
+}
+
+/* 5. Areas */
+.ali-area h3 a {
+	text-decoration: none;
+}
+
+.ali-area h3 a::after {
+	content: " →";
+}
+
+.ali-area h3 a:hover {
+	text-decoration: underline;
+}
+
+.ali-area > * {
+	margin-block: 0;
+}
+
+.ali-area > * + * {
+	margin-block-start: var(--wp--preset--spacing--10);
+}
+
+.ali-benefits__list {
+	padding-left: 1.25rem;
+}
+
+.ali-benefits__list li + li {
+	margin-top: 0.35rem;
+}
+
+/* 8. Downloads: button sticks to the bottom of each card. */
+.ali-doc > * {
+	margin-block: 0;
+}
+
+.ali-doc__actions {
+	margin-top: auto !important;
+}
