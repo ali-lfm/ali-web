@@ -49,3 +49,52 @@ docs/            Références de conception
 | Événements | `evenements` | #DCD0F2 | 9.7:1 |
 
 Le gris texte `muted` (#4A5366) donne 7.7:1 sur blanc.
+
+## Installation (LocalWP)
+
+1. Cloner ce dépôt dans `wp-content/themes/ali` et activer le thème « ALI ».
+2. Dans LocalWP : clic droit sur le site → **Open site shell**, puis :
+
+   ```bash
+   wp eval-file wp-content/themes/ali/tools/seed.php
+   ```
+
+   Le script crée les 6 catégories, l'étiquette `projet`, les pages du menu, 9 articles
+   d'exemple (dont 1 épinglé) avec des images générées, active les permaliens `/%postname%/`
+   et définit les pages Accueil / Actualités. On peut le relancer sans créer de doublons.
+3. Réglages › Général › Langue du site : **Français** (sinon les textes de WordPress,
+   comme « Open menu » ou les dates, restent en anglais).
+
+## Comment fonctionne la home
+
+`templates/front-page.html` = en-tête + 8 patterns + pied de page.
+
+| # | Pattern | Contenu | Comment le modifier |
+|---|---|---|---|
+| 1 | `home-featured` | Projet à la une (un seul, sans carrousel) | **Épingler** l'article à mettre en avant |
+| 2 | `home-about` | Qu'est-ce que l'ALI ? + vidéo | Texte, bouton et vidéo modifiables |
+| 3 | `home-banner` | Message institutionnel | Texte modifiable |
+| 4 | `home-projects` | 3 projets | Ajouter / retirer l'étiquette **projet** sur un article |
+| 5 | `home-areas` | 6 domaines + avantages + adhésion | Textes et liens modifiables |
+| 6 | `home-team` | Qui sommes-nous ? | Photo, texte, bouton |
+| 7 | `home-news` | 3 derniers articles (hors projets) | Automatique |
+| 8 | `home-downloads` | Documents PDF | Remplacer le lien de chaque bouton par le PDF |
+
+Les sections à texte fixe sont verrouillées en **contentOnly** : dans l'éditeur de site, les
+bénévoles changent textes, images et liens, mais ne peuvent ni déplacer ni supprimer les blocs.
+
+### Couleur par catégorie
+
+WordPress ajoute la classe `category-<slug>` à chaque article d'une Query Loop et au `<body>`
+des archives. `style.css` associe chaque classe à la variable `--ali-cat`, lue par les cartes,
+le projet à la une et l'en-tête des archives. **Une seule catégorie par article.**
+
+Slugs : `ali-communaute`, `infos-pratiques`, `education`, `solidarite`, `accompagnement`, `evenements`.
+
+## Limites connues de la preuve de concept
+
+- **ES | FR** : liens provisoires. Le multilingue demandera une décision (extension ou deux sites).
+- **Newsletter** : sans extension, le bouton mène à la page Contact.
+- **Liens** : les menus utilisent des URL relatives (`/category/…/`) ; le site doit être à la
+  racine du domaine avec des permaliens activés.
+- L'article par défaut « Hello world! » apparaît dans les actualités tant qu'il n'est pas supprimé.

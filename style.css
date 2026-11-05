@@ -285,3 +285,31 @@ Text Domain: ali
 .ali-doc__actions {
 	margin-top: auto !important;
 }
+
+/* ---------- Category colours ----------
+ * WordPress adds category-<slug> to each post in a Query Loop and to <body>
+ * on category archives. Each one sets --ali-cat, which cards and the archive
+ * header read. Use one category per post (if several, the last rule wins).
+ */
+
+.category-ali-communaute  { --ali-cat: var(--wp--preset--color--ali-communaute); }
+.category-infos-pratiques { --ali-cat: var(--wp--preset--color--infos-pratiques); }
+.category-education       { --ali-cat: var(--wp--preset--color--education); }
+.category-solidarite      { --ali-cat: var(--wp--preset--color--solidarite); }
+.category-accompagnement  { --ali-cat: var(--wp--preset--color--accompagnement); }
+.category-evenements      { --ali-cat: var(--wp--preset--color--evenements); }
+
+/* Text stays navy on every pastel background. */
+.ali-card,
+.ali-featured__card,
+.ali-archive-header {
+	color: var(--wp--preset--color--navy);
+}
+
+.ali-archive-header {
+	background: var(--ali-cat, var(--wp--preset--color--surface));
+}
+
+.ali-archive-header > * {
+	margin-block: 0;
+}

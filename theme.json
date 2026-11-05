@@ -84,7 +84,6 @@
 				":hover": { "typography": { "textDecoration": "none" } }
 			},
 			"heading": {
-				"color": { "text": "var:preset|color|navy" },
 				"typography": { "fontWeight": "700", "lineHeight": "1.2" }
 			},
 			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
