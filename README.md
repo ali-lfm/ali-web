@@ -65,6 +65,19 @@ Le gris texte `muted` (#4A5366) donne 7.7:1 sur blanc.
 3. Réglages › Général › Langue du site : **Français** (sinon les textes de WordPress,
    comme « Open menu » ou les dates, restent en anglais).
 
+### Environnement (garde du seed)
+
+`tools/seed.php` refuse de s'exécuter si `wp_get_environment_type()` ne vaut pas `local`,
+`development` ou `staging`. LocalWP définit `local` tout seul. Sur le staging, ajouter dans
+`wp-config.php`, au-dessus de la ligne « That's all, stop editing » :
+
+```php
+define( 'WP_ENVIRONMENT_TYPE', 'staging' );
+```
+
+Sans cette ligne, WordPress se considère en production et le seed ne se lance pas. Ne jamais
+la mettre à `staging` sur le site définitif.
+
 ## Comment fonctionne la home
 
 `templates/front-page.html` = en-tête + 8 patterns + pied de page.

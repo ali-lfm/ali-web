@@ -5,6 +5,7 @@
  * Usage (from the WordPress root, with the LocalWP site shell):
  *   wp eval-file wp-content/themes/ali/tools/seed.php
  *
+ * Only runs when wp_get_environment_type() is local, development or staging.
  * Can be run again: items that already exist (same slug) are not duplicated.
  * Creates: the 6 categories, the "projet" tag, the menu pages, sample posts
  * (one pinned) with generated cover images, pretty permalinks and the
@@ -15,6 +16,16 @@
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit; // Never runs from the browser.
+}
+
+/*
+ * Never run on production: this script changes options (home page, permalinks)
+ * and creates sample posts. WordPress reports "production" unless
+ * WP_ENVIRONMENT_TYPE is defined, so staging needs it in wp-config.php.
+ */
+$ali_env = wp_get_environment_type();
+if ( ! in_array( $ali_env, array( 'local', 'development', 'staging' ), true ) ) {
+	WP_CLI::error( "Seed refusé : l'environnement est « {$ali_env} ». Autorisé seulement en local, development ou staging (voir README, WP_ENVIRONMENT_TYPE)." );
 }
 
 require_once ABSPATH . 'wp-admin/includes/image.php';
