@@ -1,0 +1,19 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Logs and local scratch
+*.log
+/tmp/
+
+# Never commit dependencies or build output (the theme has none)
+node_modules/
+vendor/
+
+# Local secrets
+.env
+.env.*

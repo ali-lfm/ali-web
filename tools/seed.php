@@ -1,0 +1,198 @@
+<?php
+/**
+ * ALI sample data. Development only.
+ *
+ * Usage (from the WordPress root, with the LocalWP site shell):
+ *   wp eval-file wp-content/themes/ali/tools/seed.php
+ *
+ * Can be run again: items that already exist (same slug) are not duplicated.
+ * Creates: the 6 categories, the "projet" tag, the menu pages, sample posts
+ * (one pinned) with generated cover images, pretty permalinks and the
+ * home / news page settings.
+ *
+ * @package ali
+ */
+
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+	exit; // Never runs from the browser.
+}
+
+require_once ABSPATH . 'wp-admin/includes/image.php';
+
+/* ---------- Permalinks: the menus use /category/…/ and /slug/ URLs ---------- */
+
+if ( '' === get_option( 'permalink_structure' ) ) {
+	global $wp_rewrite;
+	$wp_rewrite->set_permalink_structure( '/%postname%/' );
+	flush_rewrite_rules();
+	WP_CLI::log( 'Permaliens : /%postname%/' );
+}
+
+/* ---------- Categories and tag ---------- */
+
+$ali_categories = array(
+	'ali-communaute'  => array( 'ALI et communauté', 'La vie de l’association, ses représentants et ses rendez-vous.', '#F3EAD8' ),
+	'infos-pratiques' => array( 'Infos pratiques', 'Guides, calendrier et démarches de la vie scolaire.', '#F7DE79' ),
+	'education'       => array( 'Éducation', 'Pédagogie, soutien scolaire et échanges culturels.', '#BFE0F5' ),
+	'solidarite'      => array( 'Solidarité', 'Projets solidaires portés par les familles et les élèves.', '#BFE6B4' ),
+	'accompagnement'  => array( 'Accompagnement des familles', 'Harcèlement, besoins éducatifs particuliers, écoute.', '#F6C6D8' ),
+	'evenements'      => array( 'Événements', 'Kermesse, concours ALI-Chef, café d’accueil…', '#DCD0F2' ),
+);
+
+$ali_term_ids = array();
+foreach ( $ali_categories as $slug => $cat ) {
+	$term = get_term_by( 'slug', $slug, 'category' );
+	if ( ! $term ) {
+		$res  = wp_insert_term( $cat[0], 'category', array( 'slug' => $slug, 'description' => $cat[1] ) );
+		$term = get_term( $res['term_id'], 'category' );
+		WP_CLI::log( "Catégorie créée : {$cat[0]}" );
+	}
+	$ali_term_ids[ $slug ] = (int) $term->term_id;
+}
+
+if ( ! get_term_by( 'slug', 'projet', 'post_tag' ) ) {
+	wp_insert_term( 'Projet', 'post_tag', array( 'slug' => 'projet', 'description' => 'Articles affichés dans « Projets en cours ».' ) );
+	WP_CLI::log( 'Étiquette créée : projet' );
+}
+
+/* ---------- Pages (menu targets) ---------- */
+
+$ali_pages = array(
+	'accueil'                  => 'Accueil',
+	'actualites'               => 'Actualités',
+	'qui-sommes-nous'          => 'Qui sommes-nous ?',
+	'equipe'                   => 'L’équipe de l’ALI',
+	'adherer'                  => 'Adhérer à l’ALI',
+	'documents'                => 'Documents à télécharger',
+	'activites-extrascolaires' => 'Activités extrascolaires',
+	'contact'                  => 'Contact',
+	'mentions-legales'         => 'Mentions légales',
+	'confidentialite'          => 'Politique de confidentialité',
+	'cookies'                  => 'Cookies',
+);
+
+$ali_page_ids = array();
+foreach ( $ali_pages as $slug => $title ) {
+	$page = get_page_by_path( $slug );
+	if ( ! $page ) {
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => $title,
+				'post_name'    => $slug,
+				'post_content' => "<!-- wp:paragraph -->\n<p>Contenu provisoire. Cette page sera rédigée par l’équipe de l’ALI.</p>\n<!-- /wp:paragraph -->",
+			)
+		);
+		WP_CLI::log( "Page créée : {$title}" );
+	} else {
+		$id = $page->ID;
+	}
+	$ali_page_ids[ $slug ] = (int) $id;
+}
+
+// Static home page + news page. The home itself is rendered by templates/front-page.html.
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $ali_page_ids['accueil'] );
+update_option( 'page_for_posts', $ali_page_ids['actualites'] );
+
+/* ---------- Cover images (generated, no external files) ---------- */
+
+/**
+ * Creates a simple 1200x800 PNG in the category colour and returns its attachment ID.
+ *
+ * @param string $slug  Post slug, used for the file name.
+ * @param string $hex   Background colour.
+ * @param string $alt   Alternative text.
+ * @return int Attachment ID, or 0 if GD is missing.
+ */
+function ali_seed_image( $slug, $hex, $alt ) {
+	if ( ! function_exists( 'imagecreatetruecolor' ) ) {
+		return 0;
+	}
+	$img = imagecreatetruecolor( 1200, 800 );
+	list( $r, $g, $b ) = sscanf( $hex, '#%02x%02x%02x' );
+	imagefill( $img, 0, 0, imagecolorallocate( $img, $r, $g, $b ) );
+	$navy  = imagecolorallocatealpha( $img, 31, 42, 68, 100 );
+	$white = imagecolorallocatealpha( $img, 255, 255, 255, 60 );
+	imagefilledellipse( $img, 900, 260, 520, 520, $white );
+	imagefilledellipse( $img, 260, 640, 420, 420, $navy );
+	imagefilledrectangle( $img, 520, 470, 1080, 700, $white );
+
+	ob_start();
+	imagepng( $img );
+	$data = ob_get_clean();
+	imagedestroy( $img );
+
+	$upload = wp_upload_bits( "ali-{$slug}.png", null, $data );
+	if ( ! empty( $upload['error'] ) ) {
+		WP_CLI::warning( $upload['error'] );
+		return 0;
+	}
+	$att_id = wp_insert_attachment(
+		array(
+			'post_mime_type' => 'image/png',
+			'post_title'     => $alt,
+			'post_status'    => 'inherit',
+		),
+		$upload['file']
+	);
+	wp_update_attachment_metadata( $att_id, wp_generate_attachment_metadata( $att_id, $upload['file'] ) );
+	update_post_meta( $att_id, '_wp_attachment_image_alt', $alt );
+	return (int) $att_id;
+}
+
+/* ---------- Posts ---------- */
+
+$ali_posts = array(
+	array( 'senegal-projet-et-voyage-solidaire', 'Sénégal : projet et voyage solidaire', 'solidarite', true, true, 'Des familles et des élèves du Lycée préparent un voyage solidaire au Sénégal, avec une école partenaire.' ),
+	array( 'scolidaires-soutien-scolaire', 'Scolidaires : soutien scolaire et clubs de conversation', 'education', true, false, 'Des parents bénévoles proposent du soutien scolaire et des clubs de conversation en français et en espagnol.' ),
+	array( 'accompagnement-ebep', 'Accompagner les élèves à besoins éducatifs particuliers', 'accompagnement', true, false, 'Un groupe de parents pour informer et accompagner les familles d’élèves à besoins éducatifs particuliers.' ),
+	array( 'kermesse-appel-benevoles', 'Kermesse : appel aux bénévoles', 'evenements', false, false, 'La kermesse de fin d’année a besoin de vous : stands, jeux, buvette. Inscrivez-vous auprès de l’équipe.' ),
+	array( 'concours-ali-chef', 'Concours ALI-Chef : les inscriptions sont ouvertes', 'evenements', false, false, 'Le concours gastronomique de l’ALI revient. Présentez votre recette en famille.' ),
+	array( 'cafe-accueil-nouvelles-familles', 'Café d’accueil des nouvelles familles', 'ali-communaute', false, false, 'Un moment convivial pour rencontrer d’autres parents et poser toutes vos questions sur le Lycée.' ),
+	array( 'guide-des-familles', 'Le guide des familles du LFM est disponible', 'infos-pratiques', false, false, 'Calendrier, interlocuteurs, démarches : le guide pratique de l’année, en espagnol et en français.' ),
+	array( 'harcelement-protocole', 'Harcèlement scolaire : le protocole expliqué', 'accompagnement', false, false, 'Qui contacter, comment signaler, quelles étapes : le protocole du Lycée résumé pour les familles.' ),
+	array( 'conseil-etablissement-compte-rendu', 'Conseil d’établissement : compte rendu', 'ali-communaute', false, false, 'Les points abordés par vos représentants au dernier conseil d’établissement.' ),
+);
+
+$ali_sticky = array();
+foreach ( $ali_posts as $i => $p ) {
+	list( $slug, $title, $cat, $is_project, $is_sticky, $excerpt ) = $p;
+
+	$existing = get_page_by_path( $slug, OBJECT, 'post' );
+	if ( $existing ) {
+		$id = $existing->ID;
+	} else {
+		$id = wp_insert_post(
+			array(
+				'post_type'     => 'post',
+				'post_status'   => 'publish',
+				'post_title'    => $title,
+				'post_name'     => $slug,
+				'post_excerpt'  => $excerpt,
+				'post_date'     => gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS * ( 2 * $i + 1 ) ),
+				'post_category' => array( $ali_term_ids[ $cat ] ),
+				'tags_input'    => $is_project ? array( 'projet' ) : array(),
+				'post_content'  => "<!-- wp:paragraph -->\n<p>" . esc_html( $excerpt ) . "</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Texte provisoire : l’équipe de l’ALI complétera cet article.</p>\n<!-- /wp:paragraph -->",
+			)
+		);
+		WP_CLI::log( "Article créé : {$title}" );
+
+		if ( $is_project ) {
+			$att = ali_seed_image( $slug, $ali_categories[ $cat ][2], "Illustration : {$title}" );
+			if ( $att ) {
+				set_post_thumbnail( $id, $att );
+			}
+		}
+	}
+	if ( $is_sticky ) {
+		$ali_sticky[] = (int) $id;
+	}
+}
+
+foreach ( $ali_sticky as $id ) {
+	stick_post( $id );
+}
+
+WP_CLI::success( 'Données d’exemple prêtes. Accueil : ' . home_url( '/' ) );

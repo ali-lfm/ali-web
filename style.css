@@ -1,0 +1,315 @@
+/*
+Theme Name: ALI
+Theme URI: https://ali.scolidaires.org/
+Description: Thème de blocs de l'ALI (Lycée français de Madrid). Blocs natifs uniquement, sans page builder ni extension.
+Author: ALI
+Version: 0.1.0
+Requires at least: 6.8
+Tested up to: 7.1
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ali
+*/
+
+/* ---------- Base ---------- */
+
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+/* Visible focus on every interactive element (WCAG 2.4.7). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--wp--preset--color--navy);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.has-navy-background-color :where(a, button):focus-visible {
+	outline-color: var(--wp--preset--color--base);
+}
+
+/* Header, main and footer touch each other. */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+.wp-element-button,
+.wp-block-button__link {
+	border: 2px solid currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ---------- Header ---------- */
+
+.ali-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	border-bottom: 1px solid #E3E6EA;
+	background: var(--wp--preset--color--base);
+}
+
+@media (min-width: 601px) {
+	.admin-bar .ali-site-header {
+		top: var(--wp-admin--admin-bar--height, 0px);
+	}
+}
+
+.ali-header a {
+	text-decoration: none;
+}
+
+.ali-header a:hover,
+.ali-header .wp-block-navigation-item__content:hover {
+	text-decoration: underline;
+}
+
+/* Comfortable touch targets (44px) in the menu. */
+.ali-header .wp-block-navigation-item__content,
+.ali-header .wp-block-navigation-submenu__toggle {
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+}
+
+.ali-header .wp-block-navigation__submenu-container {
+	border: 1px solid #E3E6EA;
+	border-radius: 8px;
+	padding: var(--wp--preset--spacing--10) 0;
+	min-width: 16rem;
+}
+
+.ali-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.25rem 1rem;
+}
+
+.ali-lang [aria-current] {
+	font-weight: 800;
+}
+
+/* ---------- Footer ---------- */
+
+.ali-footer .wp-block-site-title a {
+	color: var(--wp--preset--color--base);
+}
+
+.ali-footer__menu {
+	list-style: none;
+	padding-left: 0;
+}
+
+.ali-footer__menu li {
+	padding: 0.2rem 0;
+}
+
+.ali-footer__rule.wp-block-separator {
+	border: 0;
+	border-top: 1px solid rgb(255 255 255 / 0.3);
+	margin-block: var(--wp--preset--spacing--40);
+}
+
+/* ---------- Cards (Query Loops) ---------- */
+
+.ali-card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	border-radius: 16px;
+	overflow: hidden;
+	background: var(--ali-cat, var(--wp--preset--color--surface));
+}
+
+.ali-card .wp-block-post-featured-image {
+	margin: 0;
+}
+
+.ali-card__body {
+	padding: var(--wp--preset--spacing--40);
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+}
+
+.ali-card__body > * {
+	margin: 0;
+}
+
+.ali-card .wp-block-post-title a {
+	text-decoration: none;
+}
+
+.ali-card .wp-block-post-title a:hover {
+	text-decoration: underline;
+}
+
+/* Category label: navy pill over the pastel card. */
+.ali-label a {
+	display: inline-block;
+	padding: 0.15rem 0.6rem;
+	border: 1.5px solid currentColor;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.ali-label .wp-block-post-terms__separator {
+	display: none;
+}
+
+/* ---------- Home ---------- */
+
+.ali-eyebrow {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* 1. Projet à la une: image + panel in the category colour. */
+.ali-featured__card {
+	margin: 0;
+	border-radius: 20px;
+	overflow: hidden;
+	background: var(--ali-cat, var(--wp--preset--color--surface));
+}
+
+.ali-featured__card .wp-block-post-featured-image {
+	margin: 0;
+	height: 100%;
+}
+
+.ali-featured__text > * + * {
+	margin-block-start: var(--wp--preset--spacing--20);
+}
+
+.ali-featured__text .wp-block-post-title a {
+	text-decoration: none;
+}
+
+/* "Voir le projet" read-more styled as the theme button. */
+.ali-button.wp-block-read-more {
+	display: inline-block;
+	margin-top: var(--wp--preset--spacing--30);
+	padding: 0.75rem 1.5rem;
+	border: 2px solid var(--wp--preset--color--navy);
+	border-radius: 999px;
+	background: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--base);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.ali-button.wp-block-read-more:hover {
+	background: transparent;
+	color: var(--wp--preset--color--navy);
+}
+
+/* 2. Video slot: keeps its 16:9 space until a video is added. */
+.ali-video:not(:has(video, iframe)) {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	aspect-ratio: 16 / 9;
+	border-radius: 16px;
+	background: var(--wp--preset--color--surface);
+	border: 2px dashed #9AA2AE;
+	padding: var(--wp--preset--spacing--30);
+}
+
+.ali-video video {
+	border-radius: 16px;
+}
+
+/* 3. Banner */
+.ali-banner__text {
+	font-weight: 800;
+	max-width: 32ch;
+	margin-inline: auto !important;
+}
+
+/* 5. Areas */
+.ali-area h3 a {
+	text-decoration: none;
+}
+
+.ali-area h3 a::after {
+	content: " →";
+}
+
+.ali-area h3 a:hover {
+	text-decoration: underline;
+}
+
+.ali-area > * {
+	margin-block: 0;
+}
+
+.ali-area > * + * {
+	margin-block-start: var(--wp--preset--spacing--10);
+}
+
+.ali-benefits__list {
+	padding-left: 1.25rem;
+}
+
+.ali-benefits__list li + li {
+	margin-top: 0.35rem;
+}
+
+/* 8. Downloads: button sticks to the bottom of each card. */
+.ali-doc > * {
+	margin-block: 0;
+}
+
+.ali-doc__actions {
+	margin-top: auto !important;
+}
+
+/* ---------- Category colours ----------
+ * WordPress adds category-<slug> to each post in a Query Loop and to <body>
+ * on category archives. Each one sets --ali-cat, which cards and the archive
+ * header read. Use one category per post (if several, the last rule wins).
+ */
+
+.category-ali-communaute  { --ali-cat: var(--wp--preset--color--ali-communaute); }
+.category-infos-pratiques { --ali-cat: var(--wp--preset--color--infos-pratiques); }
+.category-education       { --ali-cat: var(--wp--preset--color--education); }
+.category-solidarite      { --ali-cat: var(--wp--preset--color--solidarite); }
+.category-accompagnement  { --ali-cat: var(--wp--preset--color--accompagnement); }
+.category-evenements      { --ali-cat: var(--wp--preset--color--evenements); }
+
+/* Text stays navy on every pastel background. */
+.ali-card,
+.ali-featured__card,
+.ali-archive-header {
+	color: var(--wp--preset--color--navy);
+}
+
+.ali-archive-header {
+	background: var(--ali-cat, var(--wp--preset--color--surface));
+}
+
+.ali-archive-header > * {
+	margin-block: 0;
+}
