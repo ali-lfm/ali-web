@@ -41,3 +41,25 @@ function ali_register_pattern_category() {
 	);
 }
 add_action( 'init', 'ali_register_pattern_category' );
+
+/**
+ * On the home page, people who cannot edit the theme (editors, volunteers) can change
+ * text, images and links but cannot add, move or delete the sections.
+ * Administrators are not restricted.
+ *
+ * @param array                   $settings Block editor settings.
+ * @param WP_Block_Editor_Context $context  Editor context.
+ * @return array
+ */
+function ali_lock_home_sections( $settings, $context ) {
+	if (
+		! empty( $context->post )
+		&& 'page' === $context->post->post_type
+		&& (int) get_option( 'page_on_front' ) === (int) $context->post->ID
+		&& ! current_user_can( 'edit_theme_options' )
+	) {
+		$settings['templateLock'] = 'contentOnly';
+	}
+	return $settings;
+}
+add_filter( 'block_editor_settings_all', 'ali_lock_home_sections', 10, 2 );
