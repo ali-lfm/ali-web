@@ -44,8 +44,7 @@ Text Domain: ali
 
 .wp-element-button,
 .wp-block-button__link {
-	border: 2px solid currentColor;
-	min-height: 44px;
+	min-height: 52px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -136,7 +135,7 @@ Text Domain: ali
 	height: 100%;
 	display: flex;
 	flex-direction: column;
-	border-radius: 16px;
+	border-radius: 24px 24px 24px 8px;
 	overflow: hidden;
 	background: var(--ali-cat, var(--wp--preset--color--surface));
 }
@@ -167,11 +166,10 @@ Text Domain: ali
 /* Category label: petrol pill over the pastel card. */
 .ali-label a {
 	display: inline-block;
-	padding: 0.15rem 0.6rem;
+	padding: 5px 12px;
 	border: 1.5px solid currentColor;
 	border-radius: 999px;
-	font-size: 0.75rem;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	text-decoration: none;
 }
@@ -184,16 +182,24 @@ Text Domain: ali
 
 .ali-eyebrow {
 	margin: 0;
-	font-size: var(--wp--preset--font-size--small);
+	font-size: 0.8125rem;
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.32em;
 	text-transform: uppercase;
+	color: var(--wp--preset--color--accent-raspberry);
+}
+
+/* Raspberry eyebrow only passes AA on cream, white and sand (4.6+); on the pastel category colours it falls to 3.9-4.6, so it takes the text colour. */
+.ali-card .ali-eyebrow,
+.ali-featured__card .ali-eyebrow,
+.ali-archive-header .ali-eyebrow {
+	color: inherit;
 }
 
 /* 1. Projet à la une: image + panel in the category colour. */
 .ali-featured__card {
 	margin: 0;
-	border-radius: 20px;
+	border-radius: 26px;
 	overflow: hidden;
 	background: var(--ali-cat, var(--wp--preset--color--surface));
 }
@@ -317,3 +323,11 @@ Text Domain: ali
 .ali-archive-header > * {
 	margin-block: 0;
 }
+
+/* ---------- Corners (design kit) ---------- */
+
+.ali-block       { border-radius: 26px; overflow: hidden; }
+.ali-photo-header,
+.ali-photo-header img { border-radius: 120px 28px 160px 28px; overflow: hidden; }
+.ali-photo-side,
+.ali-photo-side img   { border-radius: 28px 140px 28px 28px; overflow: hidden; }

@@ -63,7 +63,12 @@ Jetons définis dans `theme.json` (source : kit de la designer, `00_Kit.pdf`). C
 
 Le gris texte `muted` (#3F5A63) sert aux dates et métadonnées.
 
-**Police** : Archivo (variable, OFL), hébergée dans `assets/fonts/`. Titres h1 et h2 en majuscules, graisse 900.
+**Police** : Archivo (variable, OFL), hébergée dans `assets/fonts/`. Source : `colores_tipografia_medidas.css` de la designer.
+Titres h1 (84 px, mobile 44), h2 (54 / 34), h3 (44 / 28) en majuscules, graisse 900. Texte 18 px (mobile 16), graisse 500.
+Boutons : pilule, 52 px de haut, framboise avec texte blanc ; variante *Outline* en pétrole.
+Coins : carte 24/24/24/8, bloc 26, photo d'en-tête 120/28/160/28, photo latérale 28/140/28/28 (classes `ali-block`, `ali-photo-header`, `ali-photo-side`).
+Largeurs : 1280 px, marges 48 px, conteneur 1184 px.
+L'antetítulo (`ali-eyebrow`) est framboise (5.4:1 sur crème) ; sur les tons doux de catégorie il prend la couleur du texte.
 
 ## Installation (LocalWP)
 
