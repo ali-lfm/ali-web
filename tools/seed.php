@@ -66,6 +66,42 @@ if ( ! get_term_by( 'slug', 'projet', 'post_tag' ) ) {
 	WP_CLI::log( 'Étiquette créée : projet' );
 }
 
+/* ---------- Home content: the 8 patterns, stored as the content of the "Accueil" page ---------- */
+
+/**
+ * Returns the markup of the 8 home patterns, in display order.
+ *
+ * @return string Block markup.
+ */
+function ali_seed_home_content() {
+	$slugs    = array(
+		'ali/home-featured',
+		'ali/home-about',
+		'ali/home-banner',
+		'ali/home-projects',
+		'ali/home-areas',
+		'ali/home-team',
+		'ali/home-news',
+		'ali/home-downloads',
+	);
+	$registry = WP_Block_Patterns_Registry::get_instance();
+	$parts    = array();
+	foreach ( $slugs as $slug ) {
+		$pattern = $registry->get_registered( $slug );
+		if ( ! $pattern ) {
+			WP_CLI::error( "Pattern introuvable : {$slug}. Le thème « ali » est-il activé ?" );
+		}
+		$content = isset( $pattern['content'] ) ? $pattern['content'] : '';
+		if ( '' === $content && ! empty( $pattern['filePath'] ) ) {
+			ob_start();
+			include $pattern['filePath'];
+			$content = ob_get_clean();
+		}
+		$parts[] = trim( $content );
+	}
+	return implode( "\n\n", $parts );
+}
+
 /* ---------- Pages (menu targets) ---------- */
 
 $ali_pages = array(
@@ -102,7 +138,23 @@ foreach ( $ali_pages as $slug => $title ) {
 	$ali_page_ids[ $slug ] = (int) $id;
 }
 
-// Static home page + news page. The home itself is rendered by templates/front-page.html.
+// The home page content = the 8 patterns. Only replace it while it is still the placeholder,
+// so that text edited by the volunteers is never overwritten when the seed runs again.
+$ali_home      = get_post( $ali_page_ids['accueil'] );
+$ali_home_text = trim( wp_strip_all_tags( $ali_home->post_content ) );
+if ( '' === $ali_home_text || 0 === strpos( $ali_home_text, 'Contenu provisoire' ) ) {
+	wp_update_post(
+		array(
+			'ID'           => $ali_home->ID,
+			'post_content' => ali_seed_home_content(),
+		)
+	);
+	WP_CLI::log( 'Accueil : contenu rempli avec les 8 sections.' );
+} else {
+	WP_CLI::log( 'Accueil : contenu déjà modifié, conservé tel quel.' );
+}
+
+// Static home page + news page. The home is rendered by templates/front-page.html (header, page content, footer).
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $ali_page_ids['accueil'] );
 update_option( 'page_for_posts', $ali_page_ids['actualites'] );

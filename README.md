@@ -80,7 +80,10 @@ la mettre à `staging` sur le site définitif.
 
 ## Comment fonctionne la home
 
-`templates/front-page.html` = en-tête + 8 patterns + pied de page.
+La home est le **contenu de la page « Accueil »** (Pages › Accueil), que les bénévoles modifient
+comme n'importe quelle page. `templates/front-page.html` = en-tête + contenu de la page + pied de
+page. Le seed remplit la page avec les 8 patterns ci-dessous, une seule fois : s'il est relancé, le
+contenu déjà modifié n'est jamais écrasé.
 
 | # | Pattern | Contenu | Comment le modifier |
 |---|---|---|---|
@@ -93,8 +96,14 @@ la mettre à `staging` sur le site définitif.
 | 7 | `home-news` | 3 derniers articles (hors projets) | Automatique |
 | 8 | `home-downloads` | Documents PDF | Remplacer le lien de chaque bouton par le PDF |
 
-Les sections à texte fixe sont verrouillées en **contentOnly** : dans l'éditeur de site, les
-bénévoles changent textes, images et liens, mais ne peuvent ni déplacer ni supprimer les blocs.
+Pour les personnes sans le droit de modifier le thème (rôle Éditeur), la page d'accueil est
+verrouillée en **contentOnly** : elles changent textes, images et liens, mais ne peuvent ni
+ajouter, ni déplacer, ni supprimer les sections (`functions.php`). Les administrateurs ne sont pas
+limités.
+
+**Attention** : le contenu de la page vit dans la base de données. Si on modifie un fichier de
+`patterns/`, la page déjà créée ne change pas ; il faut remplacer la section dans l'éditeur ou
+recréer la page.
 
 ### Couleur par catégorie
 
