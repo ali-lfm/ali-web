@@ -28,12 +28,12 @@ Text Domain: ali
 
 /* Visible focus on every interactive element (WCAG 2.4.7). */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-	outline: 3px solid var(--wp--preset--color--navy);
+	outline: 3px solid var(--wp--preset--color--petrol);
 	outline-offset: 3px;
 	border-radius: 2px;
 }
 
-.has-navy-background-color :where(a, button):focus-visible {
+.has-petrol-background-color :where(a, button):focus-visible {
 	outline-color: var(--wp--preset--color--base);
 }
 
@@ -45,6 +45,10 @@ Text Domain: ali
 .wp-element-button,
 .wp-block-button__link {
 	border: 2px solid currentColor;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,7 +67,7 @@ Text Domain: ali
 	position: sticky;
 	top: 0;
 	z-index: 100;
-	border-bottom: 1px solid #E3E6EA;
+	border-bottom: 1px solid var(--wp--preset--color--surface);
 	background: var(--wp--preset--color--base);
 }
 
@@ -91,7 +95,7 @@ Text Domain: ali
 }
 
 .ali-header .wp-block-navigation__submenu-container {
-	border: 1px solid #E3E6EA;
+	border: 1px solid var(--wp--preset--color--surface);
 	border-radius: 8px;
 	padding: var(--wp--preset--spacing--10) 0;
 	min-width: 16rem;
@@ -160,7 +164,7 @@ Text Domain: ali
 	text-decoration: underline;
 }
 
-/* Category label: navy pill over the pastel card. */
+/* Category label: petrol pill over the pastel card. */
 .ali-label a {
 	display: inline-block;
 	padding: 0.15rem 0.6rem;
@@ -212,9 +216,9 @@ Text Domain: ali
 	display: inline-block;
 	margin-top: var(--wp--preset--spacing--30);
 	padding: 0.75rem 1.5rem;
-	border: 2px solid var(--wp--preset--color--navy);
+	border: 2px solid var(--wp--preset--color--petrol);
 	border-radius: 999px;
-	background: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--petrol);
 	color: var(--wp--preset--color--base);
 	font-weight: 700;
 	text-decoration: none;
@@ -222,7 +226,7 @@ Text Domain: ali
 
 .ali-button.wp-block-read-more:hover {
 	background: transparent;
-	color: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--petrol);
 }
 
 /* 2. Video slot: keeps its 16:9 space until a video is added. */
@@ -233,7 +237,7 @@ Text Domain: ali
 	aspect-ratio: 16 / 9;
 	border-radius: 16px;
 	background: var(--wp--preset--color--surface);
-	border: 2px dashed #9AA2AE;
+	border: 2px dashed var(--wp--preset--color--muted);
 	padding: var(--wp--preset--spacing--30);
 }
 
@@ -299,11 +303,11 @@ Text Domain: ali
 .category-accompagnement  { --ali-cat: var(--wp--preset--color--accompagnement); }
 .category-evenements      { --ali-cat: var(--wp--preset--color--evenements); }
 
-/* Text stays navy on every pastel background. */
+/* Text stays petrol on every pastel background. */
 .ali-card,
 .ali-featured__card,
 .ali-archive-header {
-	color: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--petrol);
 }
 
 .ali-archive-header {

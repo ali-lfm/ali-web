@@ -20,35 +20,50 @@ modifiable par les bénévoles sans toucher à la mise en page.
 - Blocs natifs de WordPress uniquement. Aucune extension, aucun page builder.
 - Aucune dépendance, aucun build : on édite les fichiers, c'est tout.
 - On ne touche jamais au cœur de WordPress.
-- Texte toujours en bleu marine `#1F2A44` sur les fonds pastel (contraste AA, voir plus bas).
+- Texte toujours en pétrole (`petrol`) sur les fonds doux, la moutarde et la sarcelle ; texte blanc uniquement sur les accents foncés (voir plus bas).
 
 ## Arborescence
 
 ```
 style.css        En-tête du thème + petites règles CSS (focus, couleurs par catégorie, cartes)
-theme.json       Palette, typographie système, espacements, largeurs, styles des blocs
+theme.json       Palette, typographie (Archivo), espacements, largeurs, styles des blocs
 functions.php    Charge style.css (site + éditeur) et déclare la catégorie de patterns « ALI »
 templates/       front-page, home, index, single, page, archive, 404
 parts/           header.html, footer.html
 patterns/        Un fichier par bloc de la home
 assets/images/   Image de remplacement (SVG)
+assets/fonts/    Archivo (woff2 + licence OFL)
 tools/seed.php   Données d'exemple (WP-CLI)
 docs/            Références de conception
 ```
 
-## Palette et contraste (bleu marine sur…)
+## Palette et contraste
+
+Jetons définis dans `theme.json` (source : kit de la designer, `00_Kit.pdf`). Contraste minimum AA : 4.5:1.
+
+**Texte pétrole `#0F3A47` sur…**
 
 | Couleur | Slug | Hex | Contraste |
 |---|---|---|---|
-| Blanc | `base` | #FFFFFF | 14.3:1 |
-| ALI et communauté | `ali-communaute` | #F3EAD8 | 11.9:1 |
-| Infos pratiques | `infos-pratiques` | #F7DE79 | 10.7:1 |
-| Éducation | `education` | #BFE0F5 | 10.3:1 |
-| Solidarité | `solidarite` | #BFE6B4 | 10.3:1 |
-| Accompagnement | `accompagnement` | #F6C6D8 | 9.5:1 |
-| Événements | `evenements` | #DCD0F2 | 9.7:1 |
+| Crème (fond de page) | `cream` | #FBF7F0 | 11.5:1 |
+| Blanc | `base` | #FFFFFF | 12.2:1 |
+| Sable | `surface` | #ECE4D6 | 9.7:1 |
+| ALI et communauté | `ali-communaute` | #DCE6E4 | 9.6:1 |
+| Infos pratiques | `infos-pratiques` | #F6DE95 | 9.2:1 |
+| Éducation | `education` | #DCD3F2 | 8.5:1 |
+| Solidarité | `solidarite` | #CFDECB | 8.7:1 |
+| Accompagnement | `accompagnement` | #F3C9D7 | 8.2:1 |
+| Événements | `evenements` | #F8D5C6 | 8.9:1 |
+| Accent moutarde | `accent-mustard` | #EDB23F | 6.4:1 |
+| Accent sarcelle | `accent-teal` | #7FA6A0 | 4.6:1 |
 
-Le gris texte `muted` (#4A5366) donne 7.7:1 sur blanc.
+**Texte blanc sur…** violet `accent-violet` #5B4BB7 (6.7:1), vert `accent-green` #3F7A5A (5.1:1), framboise `accent-raspberry` #C4175C (5.8:1), orange `accent-orange` #CC4A28 (4.6:1), pétrole (12.2:1).
+
+**Interdit** : texte blanc sur moutarde (1.9:1) ou sur sarcelle (2.7:1) ; accents foncés en couleur de texte sur crème sauf violet, framboise et vert ; l'orange (4.3:1 sur crème) est réservé aux fonds.
+
+Le gris texte `muted` (#3F5A63) sert aux dates et métadonnées.
+
+**Police** : Archivo (variable, OFL), hébergée dans `assets/fonts/`. Titres h1 et h2 en majuscules, graisse 900.
 
 ## Installation (LocalWP)
 
