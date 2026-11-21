@@ -42,12 +42,12 @@ if ( '' === get_option( 'permalink_structure' ) ) {
 /* ---------- Categories and tag ---------- */
 
 $ali_categories = array(
-	'ali-communaute'  => array( 'ALI et communauté', 'La vie de l’association, ses représentants et ses rendez-vous.', '#F3EAD8' ),
-	'infos-pratiques' => array( 'Infos pratiques', 'Guides, calendrier et démarches de la vie scolaire.', '#F7DE79' ),
-	'education'       => array( 'Éducation', 'Pédagogie, soutien scolaire et échanges culturels.', '#BFE0F5' ),
-	'solidarite'      => array( 'Solidarité', 'Projets solidaires portés par les familles et les élèves.', '#BFE6B4' ),
-	'accompagnement'  => array( 'Accompagnement des familles', 'Harcèlement, besoins éducatifs particuliers, écoute.', '#F6C6D8' ),
-	'evenements'      => array( 'Événements', 'Kermesse, concours ALI-Chef, café d’accueil…', '#DCD0F2' ),
+	'ali-communaute'  => array( 'ALI et communauté', 'La vie de l’association, ses représentants et ses rendez-vous.', '#DCE6E4' ),
+	'infos-pratiques' => array( 'Infos pratiques', 'Guides, calendrier et démarches de la vie scolaire.', '#F6DE95' ),
+	'education'       => array( 'Éducation', 'Pédagogie, soutien scolaire et échanges culturels.', '#DCD3F2' ),
+	'solidarite'      => array( 'Solidarité', 'Projets solidaires portés par les familles et les élèves.', '#CFDECB' ),
+	'accompagnement'  => array( 'Accompagnement des familles', 'Harcèlement, besoins éducatifs particuliers, écoute.', '#F3C9D7' ),
+	'evenements'      => array( 'Événements', 'Kermesse, concours ALI-Chef, café d’accueil…', '#F8D5C6' ),
 );
 
 $ali_term_ids = array();
@@ -176,10 +176,10 @@ function ali_seed_image( $slug, $hex, $alt ) {
 	$img = imagecreatetruecolor( 1200, 800 );
 	list( $r, $g, $b ) = sscanf( $hex, '#%02x%02x%02x' );
 	imagefill( $img, 0, 0, imagecolorallocate( $img, $r, $g, $b ) );
-	$navy  = imagecolorallocatealpha( $img, 31, 42, 68, 100 );
+	$petrol  = imagecolorallocatealpha( $img, 31, 42, 68, 100 );
 	$white = imagecolorallocatealpha( $img, 255, 255, 255, 60 );
 	imagefilledellipse( $img, 900, 260, 520, 520, $white );
-	imagefilledellipse( $img, 260, 640, 420, 420, $navy );
+	imagefilledellipse( $img, 260, 640, 420, 420, $petrol );
 	imagefilledrectangle( $img, 520, 470, 1080, 700, $white );
 
 	ob_start();

@@ -36,8 +36,8 @@ $ali_areas = array(
 <?php endforeach; ?></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","className":"ali-benefits","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"},"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}},"border":{"radius":"16px","width":"2px","color":"var:preset|color|navy"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide ali-benefits has-border-color" style="border-color:var(--wp--preset--color--navy);border-width:2px;border-radius:16px;margin-top:var(--wp--preset--spacing--50);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":3,"fontSize":"x-large"} -->
+<!-- wp:group {"align":"wide","className":"ali-benefits","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"},"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}},"border":{"radius":"16px","width":"2px","color":"var:preset|color|petrol"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide ali-benefits has-border-color" style="border-color:var(--wp--preset--color--petrol);border-width:2px;border-radius:16px;margin-top:var(--wp--preset--spacing--50);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":3,"fontSize":"x-large"} -->
 <h3 class="wp-block-heading has-x-large-font-size"><?php esc_html_e( 'Pourquoi rejoindre l’ALI ?', 'ali' ); ?></h3>
 <!-- /wp:heading -->
 
