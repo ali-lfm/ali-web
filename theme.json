@@ -159,6 +159,9 @@
 			}
 		}
 	},
+	"customTemplates": [
+		{ "name": "page-header", "title": "Page avec en-tête de couleur", "postTypes": [ "page" ] }
+	],
 	"templateParts": [
 		{ "name": "header", "title": "En-tête", "area": "header" },
 		{ "name": "footer", "title": "Pied de page", "area": "footer" }

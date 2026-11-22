@@ -43,6 +43,33 @@ function ali_register_pattern_category() {
 add_action( 'init', 'ali_register_pattern_category' );
 
 /**
+ * Colour combinations of the page header (design kit, cabeceras.css).
+ * The block style "En-tête · …" on the header group picks one; the colours live in style.css.
+ */
+function ali_register_header_styles() {
+	$styles = array(
+		'ali-hc-petrol'    => __( 'En-tête · Pétrole', 'ali' ),
+		'ali-hc-violet'    => __( 'En-tête · Violet', 'ali' ),
+		'ali-hc-green'     => __( 'En-tête · Vert', 'ali' ),
+		'ali-hc-raspberry' => __( 'En-tête · Framboise', 'ali' ),
+		'ali-hc-orange'    => __( 'En-tête · Orange', 'ali' ),
+		'ali-hc-mustard'   => __( 'En-tête · Moutarde', 'ali' ),
+		'ali-hc-lavender'  => __( 'En-tête · Lavande', 'ali' ),
+		'ali-hc-yellow'    => __( 'En-tête · Jaune clair', 'ali' ),
+	);
+	foreach ( $styles as $name => $label ) {
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => $name,
+				'label' => $label,
+			)
+		);
+	}
+}
+add_action( 'init', 'ali_register_header_styles' );
+
+/**
  * On the home page, people who cannot edit the theme (editors, volunteers) can change
  * text, images and links but cannot add, move or delete the sections.
  * Administrators are not restricted.
