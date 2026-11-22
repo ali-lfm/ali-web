@@ -117,26 +117,38 @@ Text Domain: ali
 	white-space: nowrap;
 }
 
-/* Mobile menu (overlay): left-aligned, compact rows, top-level entries in bold. */
+/* Mobile menu (overlay): everything left-aligned, compact rows, top-level entries in bold. */
 .ali-header .wp-block-navigation__responsive-container.is-menu-open {
 	--wp--style--block-gap: 0;
 }
 
 .ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
 .ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container,
+.ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item,
 .ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__submenu-container {
 	align-items: flex-start;
 	gap: 0;
 	text-align: left;
 }
 
+.ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	min-width: 0;
+	width: 100%;
+	padding: 0;
+	border: 0;
+}
+
+.ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	padding: 0;
+}
+
 .ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	padding: 0.5rem 0 0.5rem 1rem;
+	padding-left: 1rem;
 }
 
 .ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	margin-top: var(--wp--preset--spacing--20);
 	font-weight: 800;
-	padding-top: 0.75rem;
 }
 
 .ali-lang [aria-current] {
