@@ -559,6 +559,8 @@ Text Domain: ali
 	margin: 0 0 var(--wp--preset--spacing--30);
 	font-size: clamp(2.75rem, 7vw, 5rem);
 	color: inherit;
+	/* Same tracking as the design (-0.04em) closes the word gaps in Archivo 900 caps; a little word-spacing keeps them readable. */
+	word-spacing: 0.08em;
 }
 
 .ali-page-header h1 strong {
@@ -568,6 +570,7 @@ Text Domain: ali
 }
 
 .ali-page-header .ali-eyebrow {
+	margin-bottom: 0.875rem;
 	color: var(--ali-hc-eyebrow);
 }
 
