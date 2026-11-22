@@ -13,6 +13,9 @@ Lo editan voluntarias sin conocimientos técnicos y lo mantiene una sola persona
   `style.css`, patrones o plantillas: se usan los tokens de la paleta.
 - Contraste mínimo AA (4.5:1) en cualquier combinación de texto y fondo. Los fondos claros
   llevan texto oscuro; nunca texto blanco sobre amarillo.
+  Excepción: el texto grande (a partir de 24 px, o 18,66 px en negrita) puede bajar a 3:1, como
+  permite WCAG AA. Solo se usa para titulares; el texto pequeño (sobretítulos, etiquetas, enlaces,
+  botones) siempre cumple 4.5:1. Combinaciones que solo pasan 3:1: ver README.
 - Texto por defecto en francés. Las cadenas de PHP van con `__( '…', 'ali' )`.
 - El contenido que editan las voluntarias vive en la base de datos, no en Git. Todo lo que deba
   poder editarse se diseña como patrón o plantilla con bloqueo `contentOnly`.

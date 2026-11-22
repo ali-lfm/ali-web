@@ -59,6 +59,8 @@ Jetons définis dans `theme.json` (source : kit de la designer, `00_Kit.pdf`). C
 
 **Texte blanc sur…** violet `accent-violet` #5B4BB7 (6.7:1), vert `accent-green` #3F7A5A (5.1:1), framboise `accent-raspberry` #C4175C (5.8:1), orange `accent-orange` #CC4A28 (4.6:1), pétrole (12.2:1).
 
+**Titres de l'en-tête de page** (80 px, texte grand, minimum 3:1 autorisé par CLAUDE.md) : mot d'accent sur le fond de l'en-tête. Pétrole 6.4, Violet 5.0, Lavande 4.7 (passent aussi 4.5) ; Framboise 4.4, Jaune clair 4.4, Vert 3.8, Orange 3.5, Moutarde 3.1 (seulement 3:1). Le sur-titre (13 px) doit passer 4.5 : sur ces fonds il garde la couleur du texte.
+
 **Interdit** : texte blanc sur moutarde (1.9:1) ou sur sarcelle (2.7:1) ; accents foncés en couleur de texte sur crème sauf violet, framboise et vert ; l'orange (4.3:1 sur crème) est réservé aux fonds.
 
 Le gris texte `muted` (#3F5A63) sert aux dates et métadonnées.
