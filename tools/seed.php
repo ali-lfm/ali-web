@@ -171,6 +171,29 @@ if ( '' === $ali_home_text || 0 === strpos( $ali_home_text, 'Contenu provisoire'
 	WP_CLI::log( 'Accueil : contenu déjà modifié, conservé tel quel.' );
 }
 
+// "Qui sommes-nous ?" gets the coloured page header pattern, only while it is still the placeholder,
+// so the pattern can be checked on a real page. Anything edited by hand is kept.
+$ali_about      = get_post( $ali_page_ids['qui-sommes-nous'] );
+$ali_about_text = trim( wp_strip_all_tags( $ali_about->post_content ) );
+if ( '' === $ali_about_text || 0 === strpos( $ali_about_text, 'Contenu provisoire' ) ) {
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'ali/page-header' );
+	if ( $pattern ) {
+		$header = isset( $pattern['content'] ) ? $pattern['content'] : '';
+		if ( '' === $header && ! empty( $pattern['filePath'] ) ) {
+			ob_start();
+			include $pattern['filePath'];
+			$header = ob_get_clean();
+		}
+		wp_update_post(
+			array(
+				'ID'           => $ali_about->ID,
+				'post_content' => trim( $header ),
+			)
+		);
+		WP_CLI::log( 'Qui sommes-nous ? : en-tête de page ajouté.' );
+	}
+}
+
 // Static home page + news page. The home is rendered by templates/front-page.html (header, page content, footer).
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $ali_page_ids['accueil'] );

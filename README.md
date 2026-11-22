@@ -33,6 +33,7 @@ parts/           header.html, footer.html
 patterns/        Un fichier par bloc de la home
 assets/images/   Image de remplacement (SVG)
 assets/fonts/    Archivo (woff2 + licence OFL)
+assets/shapes/   Dune, tache et vague (SVG) utilisées comme masques dans l'en-tête de page
 tools/seed.php   Données d'exemple (WP-CLI)
 docs/            Références de conception
 ```

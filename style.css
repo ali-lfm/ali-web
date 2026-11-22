@@ -402,3 +402,216 @@ Text Domain: ali
 .ali-photo-header img { border-radius: 120px 28px 160px 28px; overflow: hidden; }
 .ali-photo-side,
 .ali-photo-side img   { border-radius: 28px 140px 28px 28px; overflow: hidden; }
+
+/* ---------- Page header (pattern ali/page-header) ----------
+ * Colours per page come from the block style is-style-ali-hc-*.
+ * Eyebrow: the accent colour only when it passes AA for small text, otherwise the text colour.
+ * Shapes are masks (assets/shapes/*.svg) painted with tokens.
+ */
+
+.ali-page-header {
+	--ali-hc-bg: var(--wp--preset--color--petrol);
+	--ali-hc-text: var(--wp--preset--color--base);
+	--ali-hc-accent: var(--wp--preset--color--accent-mustard);
+	--ali-hc-eyebrow: var(--wp--preset--color--accent-mustard);
+	--ali-hc-duna: var(--wp--preset--color--accent-mustard);
+	--ali-hc-mancha: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-btn-bg: var(--wp--preset--color--accent-mustard);
+	--ali-hc-btn-text: var(--wp--preset--color--petrol);
+	position: relative;
+	overflow: hidden;
+	padding-top: 44px;
+	padding-bottom: 110px;
+	background: var(--ali-hc-bg);
+	color: var(--ali-hc-text);
+}
+
+.ali-page-header.is-style-ali-hc-violet {
+	--ali-hc-bg: var(--wp--preset--color--accent-violet);
+	--ali-hc-accent: var(--wp--preset--color--infos-pratiques);
+	--ali-hc-eyebrow: var(--wp--preset--color--infos-pratiques);
+	--ali-hc-btn-bg: var(--wp--preset--color--base);
+}
+
+.ali-page-header.is-style-ali-hc-green {
+	--ali-hc-bg: var(--wp--preset--color--accent-green);
+	--ali-hc-accent: var(--wp--preset--color--infos-pratiques);
+	--ali-hc-eyebrow: currentcolor;
+	--ali-hc-mancha: var(--wp--preset--color--accompagnement);
+	--ali-hc-btn-bg: var(--wp--preset--color--base);
+}
+
+.ali-page-header.is-style-ali-hc-raspberry {
+	--ali-hc-bg: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-accent: var(--wp--preset--color--infos-pratiques);
+	--ali-hc-eyebrow: currentcolor;
+	--ali-hc-mancha: var(--wp--preset--color--accent-violet);
+	--ali-hc-btn-bg: var(--wp--preset--color--base);
+}
+
+.ali-page-header.is-style-ali-hc-orange {
+	--ali-hc-bg: var(--wp--preset--color--accent-orange);
+	--ali-hc-accent: var(--wp--preset--color--infos-pratiques);
+	--ali-hc-eyebrow: currentcolor;
+	--ali-hc-mancha: var(--wp--preset--color--petrol);
+	--ali-hc-btn-bg: var(--wp--preset--color--base);
+}
+
+.ali-page-header.is-style-ali-hc-mustard {
+	--ali-hc-bg: var(--wp--preset--color--accent-mustard);
+	--ali-hc-text: var(--wp--preset--color--petrol);
+	--ali-hc-accent: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-eyebrow: currentcolor;
+	--ali-hc-duna: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-mancha: var(--wp--preset--color--petrol);
+	--ali-hc-btn-bg: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-btn-text: var(--wp--preset--color--base);
+}
+
+.ali-page-header.is-style-ali-hc-lavender {
+	--ali-hc-bg: var(--wp--preset--color--education);
+	--ali-hc-text: var(--wp--preset--color--petrol);
+	--ali-hc-accent: var(--wp--preset--color--accent-violet);
+	--ali-hc-eyebrow: var(--wp--preset--color--accent-violet);
+	--ali-hc-duna: var(--wp--preset--color--accent-violet);
+	--ali-hc-mancha: var(--wp--preset--color--accent-mustard);
+	--ali-hc-btn-bg: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-btn-text: var(--wp--preset--color--base);
+}
+
+.ali-page-header.is-style-ali-hc-yellow {
+	--ali-hc-bg: var(--wp--preset--color--infos-pratiques);
+	--ali-hc-text: var(--wp--preset--color--petrol);
+	--ali-hc-accent: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-eyebrow: currentcolor;
+	--ali-hc-duna: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-mancha: var(--wp--preset--color--accent-violet);
+	--ali-hc-btn-bg: var(--wp--preset--color--accent-raspberry);
+	--ali-hc-btn-text: var(--wp--preset--color--base);
+}
+
+/* Shapes: dune bottom right and cream wave at the bottom (pseudo-elements of the header),
+   two blobs (pseudo-elements of the columns). */
+.ali-page-header::before,
+.ali-page-header::after,
+.ali-page-header .wp-block-columns::before,
+.ali-page-header .wp-block-columns::after {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	pointer-events: none;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 100% 100%;
+	mask-size: 100% 100%;
+}
+
+.ali-page-header::before {
+	right: -20px;
+	bottom: 30px;
+	width: 560px;
+	height: 380px;
+	background: var(--ali-hc-duna);
+	-webkit-mask-image: url("assets/shapes/duna.svg");
+	mask-image: url("assets/shapes/duna.svg");
+}
+
+.ali-page-header::after {
+	left: 0;
+	bottom: -1px;
+	width: 100%;
+	height: 56px;
+	background: var(--wp--preset--color--cream);
+	transform: scale(-1, -1);
+	-webkit-mask-image: url("assets/shapes/ola.svg");
+	mask-image: url("assets/shapes/ola.svg");
+}
+
+.ali-page-header .wp-block-columns::before {
+	left: 47%;
+	top: -70px;
+	width: 190px;
+	height: 190px;
+	background: var(--ali-hc-mancha);
+	-webkit-mask-image: url("assets/shapes/mancha.svg");
+	mask-image: url("assets/shapes/mancha.svg");
+}
+
+.ali-page-header .wp-block-columns::after {
+	left: -60px;
+	bottom: 40px;
+	width: 150px;
+	height: 150px;
+	background: var(--ali-hc-mancha);
+	transform: rotate(140deg);
+	-webkit-mask-image: url("assets/shapes/mancha.svg");
+	mask-image: url("assets/shapes/mancha.svg");
+}
+
+.ali-page-header .wp-block-column {
+	position: relative;
+	z-index: 1;
+}
+
+.ali-page-header h1 {
+	margin: 0 0 var(--wp--preset--spacing--30);
+	font-size: clamp(2.75rem, 7vw, 5rem);
+	color: inherit;
+}
+
+.ali-page-header h1 strong {
+	display: block;
+	font-weight: inherit;
+	color: var(--ali-hc-accent);
+}
+
+.ali-page-header .ali-eyebrow {
+	color: var(--ali-hc-eyebrow);
+}
+
+.ali-page-header__crumbs {
+	margin: 0 0 var(--wp--preset--spacing--40);
+	font-size: 0.8125rem;
+}
+
+.ali-page-header__crumbs a {
+	color: inherit;
+}
+
+.ali-page-header__intro {
+	max-width: 36rem;
+}
+
+.ali-page-header .wp-block-button__link {
+	background: var(--ali-hc-btn-bg);
+	color: var(--ali-hc-btn-text);
+	border-color: var(--ali-hc-btn-bg);
+}
+
+.ali-page-header .wp-block-button__link:hover {
+	background: transparent;
+	color: var(--ali-hc-btn-bg);
+}
+
+.ali-photo-header img {
+	display: block;
+	width: 100%;
+	height: 400px;
+	object-fit: cover;
+}
+
+@media (max-width: 781px) {
+	.ali-page-header {
+		padding-bottom: 80px;
+	}
+
+	.ali-page-header::before {
+		display: none;
+	}
+
+	.ali-photo-header img {
+		height: 260px;
+	}
+}
