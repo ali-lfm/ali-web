@@ -190,7 +190,8 @@ if ( '' === $ali_about_text || 0 === strpos( $ali_about_text, 'Contenu provisoir
 				'post_content' => trim( $header ),
 			)
 		);
-		WP_CLI::log( 'Qui sommes-nous ? : en-tête de page ajouté.' );
+		update_post_meta( $ali_about->ID, '_wp_page_template', 'page-header' );
+		WP_CLI::log( 'Qui sommes-nous ? : en-tête de page ajouté (modèle « Page avec en-tête de couleur »).' );
 	}
 }
 
