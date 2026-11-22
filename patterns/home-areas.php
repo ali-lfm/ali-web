@@ -3,14 +3,13 @@
  * Title: Accueil · 5. Ce que nous faisons + pourquoi nous rejoindre
  * Slug: ali/home-areas
  * Categories: ali
- * Description: Les six domaines d'action de l'ALI (un par catégorie, avec sa couleur) puis les avantages pour les familles et l'appel à adhérer.
+ * Description: Les cinq domaines d'action de l'ALI (un par catégorie, avec sa couleur) puis les avantages pour les familles et l'appel à adhérer.
  *
  * @package ali
  */
 
 $ali_areas = array(
-	array( 'ali-communaute', __( 'ALI et communauté', 'ali' ), __( 'La vie de l’association, ses représentants et ses rendez-vous.', 'ali' ) ),
-	array( 'infos-pratiques', __( 'Infos pratiques', 'ali' ), __( 'Guides, calendrier et démarches de la vie scolaire.', 'ali' ) ),
+	array( 'infos-pratiques', __( 'Informations', 'ali' ), __( 'Guides, calendrier, démarches et vie de l’association.', 'ali' ) ),
 	array( 'education', __( 'Éducation', 'ali' ), __( 'Pédagogie, soutien scolaire et échanges culturels.', 'ali' ) ),
 	array( 'solidarite', __( 'Solidarité', 'ali' ), __( 'Projets solidaires portés par les familles et les élèves.', 'ali' ) ),
 	array( 'accompagnement', __( 'Accompagnement des familles', 'ali' ), __( 'Harcèlement, besoins éducatifs particuliers, écoute.', 'ali' ) ),

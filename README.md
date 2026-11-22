@@ -49,8 +49,7 @@ Jetons définis dans `theme.json` (source : kit de la designer, `00_Kit.pdf`). C
 | Crème (fond de page) | `cream` | #FBF7F0 | 11.5:1 |
 | Blanc | `base` | #FFFFFF | 12.2:1 |
 | Sable | `surface` | #ECE4D6 | 9.7:1 |
-| ALI et communauté | `ali-communaute` | #DCE6E4 | 9.6:1 |
-| Infos pratiques | `infos-pratiques` | #F6DE95 | 9.2:1 |
+| Informations | `infos-pratiques` | #F6DE95 | 9.2:1 |
 | Éducation | `education` | #DCD3F2 | 8.5:1 |
 | Solidarité | `solidarite` | #CFDECB | 8.7:1 |
 | Accompagnement | `accompagnement` | #F3C9D7 | 8.2:1 |
@@ -82,7 +81,7 @@ L'antetítulo (`ali-eyebrow`) est framboise (5.4:1 sur crème) ; sur les tons do
    wp eval-file wp-content/themes/ali/tools/seed.php
    ```
 
-   Le script crée les 6 catégories, l'étiquette `projet`, les pages du menu, 9 articles
+   Le script crée les 5 catégories, l'étiquette `projet`, les pages du menu, 9 articles
    d'exemple (dont 1 épinglé) avec des images générées, active les permaliens `/%postname%/`
    et définit les pages Accueil / Actualités. On peut le relancer sans créer de doublons.
 3. Réglages › Général › Langue du site : **Français** (sinon les textes de WordPress,
@@ -134,7 +133,7 @@ WordPress ajoute la classe `category-<slug>` à chaque article d'une Query Loop 
 des archives. `style.css` associe chaque classe à la variable `--ali-cat`, lue par les cartes,
 le projet à la une et l'en-tête des archives. **Une seule catégorie par article.**
 
-Slugs : `ali-communaute`, `infos-pratiques`, `education`, `solidarite`, `accompagnement`, `evenements`.
+Cinq catégories, comme dans le design (Événements, Éducation, Solidarité, Accompagnement, Informations). Slugs : `infos-pratiques`, `education`, `solidarite`, `accompagnement`, `evenements`.
 
 ## Limites connues de la preuve de concept
 
