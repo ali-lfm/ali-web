@@ -15,6 +15,7 @@ $ali_mails = array(
 	array( __( 'Général', 'ali' ), 'parents.lfmmadrid@gmail.com' ),
 	array( __( 'Harcèlement scolaire', 'ali' ), 'parents.lfmmadrid.acoso@gmail.com' ),
 	array( __( 'Besoins éducatifs particuliers · EBEP', 'ali' ), 'parents.lfmmadrid.ebep@gmail.com' ),
+	array( __( 'Scolidaires', 'ali' ), 'scolidaires@alilfmadrid.com' ),
 );
 
 // WhatsApp groups (one QR image each, replaced by the volunteers).
@@ -22,7 +23,6 @@ $ali_groups = array(
 	__( 'Familles LFM', 'ali' ),
 	__( 'Maternelle · Élémentaire', 'ali' ),
 	__( 'Collège · Lycée', 'ali' ),
-	__( 'Lycée St Exupéry', 'ali' ),
 	__( 'Cantine', 'ali' ),
 );
 ?>
@@ -122,7 +122,7 @@ $ali_groups = array(
 <p class="alignwide"><?php esc_html_e( 'Scannez le code de votre niveau, ou touchez-le depuis votre mobile.', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"align":"wide","className":"ali-qr-grid","layout":{"type":"grid","columnCount":5,"minimumColumnWidth":"9rem"}} -->
+<!-- wp:group {"align":"wide","className":"ali-qr-grid","layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"9rem"}} -->
 <div class="wp-block-group alignwide ali-qr-grid"><?php foreach ( $ali_groups as $ali_g ) : ?><!-- wp:group {"className":"ali-qr","layout":{"type":"constrained"}} -->
 <div class="wp-block-group ali-qr"><!-- wp:image {"sizeSlug":"medium","linkDestination":"none"} -->
 <figure class="wp-block-image size-medium"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: group name. */ __( 'Code QR du groupe WhatsApp « %s » (à remplacer)', 'ali' ), $ali_g ) ); ?>"/></figure>
@@ -155,7 +155,7 @@ $ali_groups = array(
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="alignwide ali-map"><iframe title="<?php esc_attr_e( 'Plan : Lycée français de Madrid', 'ali' ); ?>" src="https://www.google.com/maps?q=Lyc%C3%A9e+fran%C3%A7ais+de+Madrid&amp;output=embed" width="100%" height="420" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="alignwide ali-map" data-ali-map="https://www.google.com/maps?q=Lyc%C3%A9e+fran%C3%A7ais+de+Madrid&amp;output=embed" data-ali-map-title="<?php esc_attr_e( 'Plan : Lycée français de Madrid', 'ali' ); ?>"><div class="ali-map__ask"><p><?php esc_html_e( 'La carte est fournie par Google. Elle ne se charge que si vous le demandez.', 'ali' ); ?></p><button type="button" class="wp-element-button" data-ali-map-load><?php esc_html_e( 'Afficher la carte', 'ali' ); ?></button><p class="ali-map__note"><a href="/confidentialite/"><?php esc_html_e( 'Politique de confidentialité', 'ali' ); ?></a></p></div></div>
 <!-- /wp:html -->
 
 <!-- wp:buttons {"align":"wide"} -->
