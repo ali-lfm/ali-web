@@ -182,6 +182,7 @@ if ( '' === $ali_home_text || 0 === strpos( $ali_home_text, 'Contenu provisoire'
 $ali_pattern_pages = array(
 	'qui-sommes-nous' => array( 'page-header', 'Qui sommes-nous ?' ),
 	'accompagnement'  => array( 'accompagnement', 'Accompagnement' ),
+	'contact'         => array( 'contact', 'Contact' ),
 );
 foreach ( $ali_pattern_pages as $ali_slug => $ali_def ) {
 	$ali_post = get_post( $ali_page_ids[ $ali_slug ] );
