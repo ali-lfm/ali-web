@@ -40,6 +40,9 @@ Lo editan voluntarias sin conocimientos técnicos y lo mantiene una sola persona
 - Mensajes de commit en español, en imperativo y concretos.
 - Si dos agentes o personas trabajan a la vez, cada uno en su propia rama y clon; nunca dos
   sobre el mismo árbol de trabajo.
+- Cada PR que cambie CSS o añada/cambie un patrón sube la versión en la cabecera de `style.css`:
+  WordPress cachea el CSS y la lista de patrones por versión del tema, y sin subirla el navegador
+  y el insertador siguen viendo lo anterior.
 - Antes de abrir una PR: probar el tema en local con el seed, revisar la home y una entrada, y
   comprobar que no quedan colores en hex ni textos sin traducir.
 
