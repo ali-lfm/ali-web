@@ -10,7 +10,7 @@
  * @package ali
  */
 
-// Anchor, kicker, title, "who to write to" (e-mail or placeholder), button label, PDF label and its target.
+// Anchor, kicker, title, "who to write to" (e-mail; '' shows a placeholder). New families and bursaries use the general address until they get their own, button label, PDF label and its target.
 $ali_sections = array(
 	array(
 		'harcelement',
@@ -32,7 +32,7 @@ $ali_sections = array(
 		'nouvelles-familles',
 		__( 'Nouvelles familles', 'ali' ),
 		__( 'Bienvenue au Lycée', 'ali' ),
-		'',
+		'parents.lfmmadrid@gmail.com',
 		__( 'Guide des familles (PDF) ↓', 'ali' ),
 		'/documents/#guide',
 	),
@@ -40,7 +40,7 @@ $ali_sections = array(
 		'bourses',
 		__( 'Bourses et caisse de solidarité', 'ali' ),
 		__( 'Que personne ne reste dehors', 'ali' ),
-		'',
+		'parents.lfmmadrid@gmail.com',
 		__( 'Comment la demander (PDF) ↓', 'ali' ),
 		'/documents/#pratique',
 	),
