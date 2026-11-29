@@ -12,17 +12,16 @@
 
 // Topic and e-mail ('' = to be confirmed).
 $ali_mails = array(
-	array( __( 'Général', 'ali' ), '' ),
+	array( __( 'Général', 'ali' ), 'parents.lfmmadrid@gmail.com' ),
 	array( __( 'Harcèlement scolaire', 'ali' ), 'parents.lfmmadrid.acoso@gmail.com' ),
 	array( __( 'Besoins éducatifs particuliers · EBEP', 'ali' ), 'parents.lfmmadrid.ebep@gmail.com' ),
-	array( __( 'Scolidaires', 'ali' ), '' ),
 );
 
 // WhatsApp groups (one QR image each, replaced by the volunteers).
 $ali_groups = array(
 	__( 'Familles LFM', 'ali' ),
 	__( 'Maternelle · Élémentaire', 'ali' ),
-	__( 'Collège', 'ali' ),
+	__( 'Collège · Lycée', 'ali' ),
 	__( 'Lycée St Exupéry', 'ali' ),
 	__( 'Cantine', 'ali' ),
 );
@@ -138,7 +137,7 @@ $ali_groups = array(
 <!-- /wp:group --></section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","anchor":"acces","align":"full","metadata":{"name":"Où nous trouver"},"className":"ali-contact","templateLock":"contentOnly","backgroundColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","anchor":"acces","align":"full","metadata":{"name":"Où nous trouver"},"className":"ali-contact","backgroundColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <section id="acces" class="wp-block-group alignfull ali-contact has-cream-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"align":"wide","className":"ali-eyebrow"} -->
 <p class="alignwide ali-eyebrow"><?php esc_html_e( 'Où nous trouver', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
@@ -155,9 +154,13 @@ $ali_groups = array(
 <p class="alignwide"><?php esc_html_e( '[Une ligne : où et quand on peut parler à l’ALI en personne.]', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
 
+<!-- wp:html -->
+<div class="alignwide ali-map"><iframe title="<?php esc_attr_e( 'Plan : Lycée français de Madrid', 'ali' ); ?>" src="https://www.google.com/maps?q=Lyc%C3%A9e+fran%C3%A7ais+de+Madrid&amp;output=embed" width="100%" height="420" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<!-- /wp:html -->
+
 <!-- wp:buttons {"align":"wide"} -->
-<div class="wp-block-buttons alignwide"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=Lyc%C3%A9e+fran%C3%A7ais+de+Madrid"><?php esc_html_e( 'Ouvrir dans Google Maps', 'ali' ); ?></a></div>
+<div class="wp-block-buttons alignwide"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=Lyc%C3%A9e+fran%C3%A7ais+de+Madrid"><?php esc_html_e( 'Ouvrir dans Google Maps', 'ali' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></section>
 <!-- /wp:group -->
