@@ -7,7 +7,7 @@
  *
  * Only runs when wp_get_environment_type() is local, development or staging.
  * Can be run again: items that already exist (same slug) are not duplicated.
- * Creates: the 6 categories, the "projet" tag, the menu pages, sample posts
+ * Creates: the 5 categories, the "projet" tag, the menu pages, sample posts
  * (one pinned) with generated cover images, pretty permalinks and the
  * home / news page settings.
  *
@@ -42,8 +42,7 @@ if ( '' === get_option( 'permalink_structure' ) ) {
 /* ---------- Categories and tag ---------- */
 
 $ali_categories = array(
-	'ali-communaute'  => array( 'ALI et communauté', 'La vie de l’association, ses représentants et ses rendez-vous.', '#DCE6E4' ),
-	'infos-pratiques' => array( 'Infos pratiques', 'Guides, calendrier et démarches de la vie scolaire.', '#F6DE95' ),
+	'infos-pratiques' => array( 'Informations', 'Guides, calendrier, démarches et vie de l’association.', '#F6DE95' ),
 	'education'       => array( 'Éducation', 'Pédagogie, soutien scolaire et échanges culturels.', '#DCD3F2' ),
 	'solidarite'      => array( 'Solidarité', 'Projets solidaires portés par les familles et les élèves.', '#CFDECB' ),
 	'accompagnement'  => array( 'Accompagnement des familles', 'Harcèlement, besoins éducatifs particuliers, écoute.', '#F3C9D7' ),
@@ -59,6 +58,13 @@ foreach ( $ali_categories as $slug => $cat ) {
 		WP_CLI::log( "Catégorie créée : {$cat[0]}" );
 	}
 	$ali_term_ids[ $slug ] = (int) $term->term_id;
+}
+
+// "Infos pratiques" became "Informations" (the design's fifth category); same slug, so posts keep it.
+$ali_info = get_term_by( 'slug', 'infos-pratiques', 'category' );
+if ( $ali_info && 'Informations' !== $ali_info->name ) {
+	wp_update_term( $ali_info->term_id, 'category', array( 'name' => 'Informations', 'description' => $ali_categories['infos-pratiques'][1] ) );
+	WP_CLI::log( 'Catégorie renommée : Informations' );
 }
 
 if ( ! get_term_by( 'slug', 'projet', 'post_tag' ) ) {
@@ -254,10 +260,10 @@ $ali_posts = array(
 	array( 'accompagnement-ebep', 'Accompagner les élèves à besoins éducatifs particuliers', 'accompagnement', true, false, 'Un groupe de parents pour informer et accompagner les familles d’élèves à besoins éducatifs particuliers.' ),
 	array( 'kermesse-appel-benevoles', 'Kermesse : appel aux bénévoles', 'evenements', false, false, 'La kermesse de fin d’année a besoin de vous : stands, jeux, buvette. Inscrivez-vous auprès de l’équipe.' ),
 	array( 'concours-ali-chef', 'Concours ALI-Chef : les inscriptions sont ouvertes', 'evenements', false, false, 'Le concours gastronomique de l’ALI revient. Présentez votre recette en famille.' ),
-	array( 'cafe-accueil-nouvelles-familles', 'Café d’accueil des nouvelles familles', 'ali-communaute', false, false, 'Un moment convivial pour rencontrer d’autres parents et poser toutes vos questions sur le Lycée.' ),
+	array( 'cafe-accueil-nouvelles-familles', 'Café d’accueil des nouvelles familles', 'evenements', false, false, 'Un moment convivial pour rencontrer d’autres parents et poser toutes vos questions sur le Lycée.' ),
 	array( 'guide-des-familles', 'Le guide des familles du LFM est disponible', 'infos-pratiques', false, false, 'Calendrier, interlocuteurs, démarches : le guide pratique de l’année, en espagnol et en français.' ),
 	array( 'harcelement-protocole', 'Harcèlement scolaire : le protocole expliqué', 'accompagnement', false, false, 'Qui contacter, comment signaler, quelles étapes : le protocole du Lycée résumé pour les familles.' ),
-	array( 'conseil-etablissement-compte-rendu', 'Conseil d’établissement : compte rendu', 'ali-communaute', false, false, 'Les points abordés par vos représentants au dernier conseil d’établissement.' ),
+	array( 'conseil-etablissement-compte-rendu', 'Conseil d’établissement : compte rendu', 'infos-pratiques', false, false, 'Les points abordés par vos représentants au dernier conseil d’établissement.' ),
 );
 
 $ali_sticky = array();
