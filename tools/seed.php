@@ -180,8 +180,8 @@ if ( '' === $ali_home_text || 0 === strpos( $ali_home_text, 'Contenu provisoire'
 // Pages built from a pattern with the coloured page header. Each one is filled only while it is still
 // the placeholder, so anything edited by hand is kept. They use the title-less template.
 $ali_pattern_pages = array(
-	'qui-sommes-nous' => array( 'ali/page-header', 'Qui sommes-nous ?' ),
-	'accompagnement'  => array( 'ali/accompagnement', 'Accompagnement' ),
+	'qui-sommes-nous' => array( 'page-header', 'Qui sommes-nous ?' ),
+	'accompagnement'  => array( 'accompagnement', 'Accompagnement' ),
 );
 foreach ( $ali_pattern_pages as $ali_slug => $ali_def ) {
 	$ali_post = get_post( $ali_page_ids[ $ali_slug ] );
@@ -190,17 +190,16 @@ foreach ( $ali_pattern_pages as $ali_slug => $ali_def ) {
 		WP_CLI::log( "{$ali_def[1]} : contenu déjà modifié, conservé tel quel." );
 		continue;
 	}
-	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $ali_def[0] );
-	if ( ! $pattern ) {
-		WP_CLI::warning( "Modèle {$ali_def[0]} introuvable : {$ali_def[1]} n’a pas été modifiée." );
+	// Read the pattern file directly: WordPress caches the pattern list per theme version, so a pattern
+	// uploaded after the last cache would not be found in the registry.
+	$file = get_theme_file_path( "patterns/{$ali_def[0]}.php" );
+	if ( ! is_readable( $file ) ) {
+		WP_CLI::warning( "Fichier {$file} introuvable : {$ali_def[1]} n’a pas été modifiée." );
 		continue;
 	}
-	$markup = isset( $pattern['content'] ) ? $pattern['content'] : '';
-	if ( '' === $markup && ! empty( $pattern['filePath'] ) ) {
-		ob_start();
-		include $pattern['filePath'];
-		$markup = ob_get_clean();
-	}
+	ob_start();
+	include $file;
+	$markup = ob_get_clean();
 	wp_update_post(
 		array(
 			'ID'           => $ali_post->ID,
