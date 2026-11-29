@@ -177,28 +177,38 @@ if ( '' === $ali_home_text || 0 === strpos( $ali_home_text, 'Contenu provisoire'
 	WP_CLI::log( 'Accueil : contenu déjà modifié, conservé tel quel.' );
 }
 
-// "Qui sommes-nous ?" gets the coloured page header pattern, only while it is still the placeholder,
-// so the pattern can be checked on a real page. Anything edited by hand is kept.
-$ali_about      = get_post( $ali_page_ids['qui-sommes-nous'] );
-$ali_about_text = trim( wp_strip_all_tags( $ali_about->post_content ) );
-if ( '' === $ali_about_text || 0 === strpos( $ali_about_text, 'Contenu provisoire' ) ) {
-	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'ali/page-header' );
-	if ( $pattern ) {
-		$header = isset( $pattern['content'] ) ? $pattern['content'] : '';
-		if ( '' === $header && ! empty( $pattern['filePath'] ) ) {
-			ob_start();
-			include $pattern['filePath'];
-			$header = ob_get_clean();
-		}
-		wp_update_post(
-			array(
-				'ID'           => $ali_about->ID,
-				'post_content' => trim( $header ),
-			)
-		);
-		update_post_meta( $ali_about->ID, '_wp_page_template', 'page-header' );
-		WP_CLI::log( 'Qui sommes-nous ? : en-tête de page ajouté (modèle « Page avec en-tête de couleur »).' );
+// Pages built from a pattern with the coloured page header. Each one is filled only while it is still
+// the placeholder, so anything edited by hand is kept. They use the title-less template.
+$ali_pattern_pages = array(
+	'qui-sommes-nous' => array( 'ali/page-header', 'Qui sommes-nous ?' ),
+	'accompagnement'  => array( 'ali/accompagnement', 'Accompagnement' ),
+);
+foreach ( $ali_pattern_pages as $ali_slug => $ali_def ) {
+	$ali_post = get_post( $ali_page_ids[ $ali_slug ] );
+	$ali_text = trim( wp_strip_all_tags( $ali_post->post_content ) );
+	if ( '' !== $ali_text && 0 !== strpos( $ali_text, 'Contenu provisoire' ) ) {
+		WP_CLI::log( "{$ali_def[1]} : contenu déjà modifié, conservé tel quel." );
+		continue;
 	}
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $ali_def[0] );
+	if ( ! $pattern ) {
+		WP_CLI::warning( "Modèle {$ali_def[0]} introuvable : {$ali_def[1]} n’a pas été modifiée." );
+		continue;
+	}
+	$markup = isset( $pattern['content'] ) ? $pattern['content'] : '';
+	if ( '' === $markup && ! empty( $pattern['filePath'] ) ) {
+		ob_start();
+		include $pattern['filePath'];
+		$markup = ob_get_clean();
+	}
+	wp_update_post(
+		array(
+			'ID'           => $ali_post->ID,
+			'post_content' => trim( $markup ),
+		)
+	);
+	update_post_meta( $ali_post->ID, '_wp_page_template', 'page-header' );
+	WP_CLI::log( "{$ali_def[1]} : contenu du modèle ajouté (modèle « Page avec en-tête de couleur »)." );
 }
 
 // Static home page + news page. The home is rendered by templates/front-page.html (header, page content, footer).
