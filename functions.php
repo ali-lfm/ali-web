@@ -32,6 +32,23 @@ function ali_enqueue_styles() {
 add_action( 'wp_enqueue_scripts', 'ali_enqueue_styles' );
 
 /**
+ * Tiny script (no library) that loads the Google map only when the visitor presses the button.
+ */
+function ali_enqueue_scripts() {
+	wp_enqueue_script(
+		'ali-map',
+		get_theme_file_uri( 'assets/js/map.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'ali_enqueue_scripts' );
+
+/**
  * Pattern category so the ALI sections are easy to find in the inserter.
  */
 function ali_register_pattern_category() {

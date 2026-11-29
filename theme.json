@@ -108,8 +108,8 @@
 				"typography": { "fontWeight": "900", "textTransform": "uppercase" }
 			},
 			"h1": { "typography": { "fontSize": "var:preset|font-size|title-1", "lineHeight": "0.86", "letterSpacing": "-0.04em" } },
-			"h2": { "typography": { "fontSize": "var:preset|font-size|title-2", "lineHeight": "0.9", "letterSpacing": "-0.03em" } },
-			"h3": { "typography": { "fontSize": "var:preset|font-size|title-3", "lineHeight": "0.95", "letterSpacing": "-0.03em" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|title-2", "lineHeight": "1", "letterSpacing": "-0.03em" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|title-3", "lineHeight": "1.02", "letterSpacing": "-0.03em" } },
 			"button": {
 				"color": {
 					"background": "var:preset|color|accent-raspberry",

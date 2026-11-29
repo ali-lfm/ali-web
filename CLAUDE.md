@@ -50,7 +50,7 @@ Lo editan voluntarias sin conocimientos técnicos y lo mantiene una sola persona
 
 - No guardar contraseñas, claves, IPs ni credenciales de ningún tipo en el repositorio, ni en
   README, ni en commits, ni en ejemplos.
-- No añadir plugins, bibliotecas JavaScript, CDNs ni fuentes cargadas desde servidores externos
+- No añadir plugins, bibliotecas JavaScript (un script propio y mínimo sí, como map.js), CDNs ni fuentes cargadas desde servidores externos
   (las fuentes se alojan en el propio tema).
 - No introducir cambios que solo funcionen si alguien edita la base de datos a mano.
 - No borrar contenido ni usuarios existentes del sitio sin confirmación expresa.
@@ -66,6 +66,7 @@ templates/       front-page, home, index, single, page, archive, 404
 parts/           header.html, footer.html
 patterns/        Un fichero por sección de la home
 tools/seed.php   Datos de ejemplo (WP-CLI)
+assets/          Fuentes, formas, imágenes y un único script propio (js/map.js: carga el mapa al pulsar)
 ```
 
 ## Decisiones ya tomadas
