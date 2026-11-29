@@ -180,7 +180,11 @@ if ( '' === $ali_home_text || 0 === strpos( $ali_home_text, 'Contenu provisoire'
 // Pages built from a pattern with the coloured page header. Each one is filled only while it is still
 // the placeholder, so anything edited by hand is kept. They use the title-less template.
 $ali_pattern_pages = array(
-	'qui-sommes-nous' => array( 'page-header', 'Qui sommes-nous ?' ),
+	'qui-sommes-nous'     => array( 'qui-sommes-nous', 'Qui sommes-nous ?' ),
+	'ce-que-nous-faisons' => array( 'ce-que-nous-faisons', 'Ce que nous faisons' ),
+	'mission-et-vision'   => array( 'mission-et-vision', 'Mission et vision' ),
+	'objectifs-et-bilan'  => array( 'objectifs-et-bilan', 'Objectifs et bilan' ),
+	'equipe'              => array( 'equipe', 'L’équipe' ),
 	'accompagnement'  => array( 'accompagnement', 'Accompagnement' ),
 	'contact'         => array( 'contact', 'Contact' ),
 );
