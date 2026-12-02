@@ -3,7 +3,7 @@ Theme Name: ALI
 Theme URI: https://ali.scolidaires.org/
 Description: Thème de blocs de l'ALI (Lycée français de Madrid). Blocs natifs uniquement, sans page builder ni extension.
 Author: ALI
-Version: 0.2.6
+Version: 0.3.4
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -717,4 +717,61 @@ Text Domain: ali
 
 .ali-map__note {
 	font-size: var(--wp--preset--font-size--small);
+}
+
+/* ---------- La ALI: tiles, team and closing band ---------- */
+
+/* The tile is its own size container: the title scales with the tile width,
+   so long words (ACCOMPAGNONS, OBJECTIFS) never overflow, in 3 or 4 columns. */
+.ali-tiles > .ali-tile {
+	container-type: inline-size;
+}
+
+.ali-tile h3 {
+	font-size: clamp(1.05rem, 12cqi, 1.75rem);
+	overflow-wrap: break-word;
+	hyphens: manual;
+}
+
+.ali-tile > :first-child {
+	margin-top: 0;
+}
+
+.ali-tile > :last-child {
+	margin-bottom: 0;
+}
+
+.ali-tile .ali-eyebrow {
+	color: inherit;
+}
+
+.ali-tile__link {
+	margin-top: var(--wp--preset--spacing--30);
+	font-weight: 800;
+}
+
+.ali-person__photo img {
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 16px;
+}
+
+.ali-person .ali-eyebrow {
+	color: inherit;
+}
+
+/* Closing band on petrol: light text, mustard label, mustard button. */
+.ali-join-band h2 {
+	color: inherit;
+}
+
+.ali-join-band .ali-eyebrow {
+	color: var(--wp--preset--color--accent-mustard);
+}
+
+.ali-join-band .wp-block-button__link {
+	border-color: var(--wp--preset--color--accent-mustard);
+	background: var(--wp--preset--color--accent-mustard);
+	color: var(--wp--preset--color--petrol);
 }

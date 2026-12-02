@@ -66,6 +66,7 @@ functions.php    Carga de estilos y categoría de patrones «ALI»
 templates/       front-page, home, index, single, page, archive, 404
 parts/           header.html, footer.html
 patterns/        Un fichero por sección de la home
+inc/             sections.php: piezas comunes de las páginas de «L’ALI» (cabecera, bloques, banda final)
 tools/seed.php   Datos de ejemplo (WP-CLI)
 tools/check.php  Comprobación automática de estas reglas (solo PHP; también en .github/workflows)
 assets/          Fuentes, formas, imágenes y un único script propio (js/map.js: carga el mapa al pulsar)
