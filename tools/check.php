@@ -117,8 +117,8 @@ function esc_attr_e( $s ) { echo htmlspecialchars( $s ); }
 function get_theme_file_uri( $p ) { return '/' . $p; }
 function get_theme_file_path( $p ) { return ABSPATH . $p; }
 function wp_parse_args( $a, $d ) { return array_merge( $d, $a ); }
-if ( is_file( "$root/inc/sections.php" ) ) {
-	require_once "$root/inc/sections.php";
+foreach ( glob( "$root/inc/*.php" ) as $inc_file ) {
+	require_once $inc_file;
 }
 foreach ( ali_files( $root, array( 'patterns/*.php' ) ) as $f ) {
 	try {

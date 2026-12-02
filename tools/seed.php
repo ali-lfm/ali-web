@@ -125,6 +125,15 @@ $ali_pages = array(
 	'scolidaires'              => 'Scolidaires : le projet',
 	'scolidaires-education'    => 'Scolidaires : éducation',
 	'scolidaires-culture'      => 'Scolidaires : culture',
+	'scolidaires-echanges'           => 'Scolidaires : échanges entre familles',
+	'scolidaires-langue-des-signes'  => 'Scolidaires : langue des signes',
+	'scolidaires-soutien'            => 'Scolidaires : soutien scolaire',
+	'scolidaires-clubs-conversation' => 'Scolidaires : clubs de conversation',
+	'scolidaires-lumni'              => 'Scolidaires : Lumni',
+	'scolidaires-centres-culturels'  => 'Scolidaires : centres culturels',
+	'scolidaires-clubs-lecture'      => 'Scolidaires : clubs de lecture',
+	'scolidaires-tv-radio'           => 'Scolidaires : TV et radio en français',
+	'scolidaires-en-famille'         => 'Scolidaires : plans en famille',
 	'projets'                  => 'Projets de l’ALI',
 	'projet-senegal'           => 'Projet Sénégal',
 	'british-council'          => 'British Council',
@@ -187,7 +196,14 @@ $ali_pattern_pages = array(
 	'equipe'              => array( 'equipe', 'L’équipe' ),
 	'accompagnement'  => array( 'accompagnement', 'Accompagnement' ),
 	'contact'         => array( 'contact', 'Contact' ),
+	'scolidaires'               => array( 'scolidaires-projet', 'Scolidaires : le projet' ),
+	'scolidaires-education'     => array( 'scolidaires-education', 'Scolidaires : éducation' ),
+	'scolidaires-culture'       => array( 'scolidaires-culture', 'Scolidaires : culture' ),
 );
+// Activity pages share one layout; their texts come from ali_scolidaires_fiches() (inc/scolidaires.php).
+foreach ( array_keys( ali_scolidaires_fiches() ) as $ali_fiche_slug ) {
+	$ali_pattern_pages[ $ali_fiche_slug ] = array( 'scolidaires-fiche', $ali_pages[ $ali_fiche_slug ], $ali_fiche_slug );
+}
 foreach ( $ali_pattern_pages as $ali_slug => $ali_def ) {
 	$ali_post = get_post( $ali_page_ids[ $ali_slug ] );
 	$ali_text = trim( wp_strip_all_tags( $ali_post->post_content ) );
@@ -197,6 +213,18 @@ foreach ( $ali_pattern_pages as $ali_slug => $ali_def ) {
 	}
 	// Read the pattern file directly: WordPress caches the pattern list per theme version, so a pattern
 	// uploaded after the last cache would not be found in the registry.
+	if ( isset( $ali_def[2] ) ) {
+		$markup = ali_scolidaires_fiche_markup( $ali_def[2] );
+		wp_update_post(
+			array(
+				'ID'           => $ali_post->ID,
+				'post_content' => trim( $markup ),
+			)
+		);
+		update_post_meta( $ali_post->ID, '_wp_page_template', 'page-header' );
+		WP_CLI::log( "{$ali_def[1]} : contenu du modèle ajouté (modèle « Page avec en-tête de couleur »)." );
+		continue;
+	}
 	$file = get_theme_file_path( "patterns/{$ali_def[0]}.php" );
 	if ( ! is_readable( $file ) ) {
 		WP_CLI::warning( "Fichier {$file} introuvable : {$ali_def[1]} n’a pas été modifiée." );
