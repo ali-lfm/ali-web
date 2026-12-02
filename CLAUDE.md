@@ -43,8 +43,9 @@ Lo editan voluntarias sin conocimientos técnicos y lo mantiene una sola persona
 - Cada PR que cambie CSS o añada/cambie un patrón sube la versión en la cabecera de `style.css`:
   WordPress cachea el CSS y la lista de patrones por versión del tema, y sin subirla el navegador
   y el insertador siguen viendo lo anterior.
-- Antes de abrir una PR: probar el tema en local con el seed, revisar la home y una entrada, y
-  comprobar que no quedan colores en hex ni textos sin traducir.
+- Antes de abrir una PR: `php tools/check.php --base=origin/main` (colores en hex, dominio de
+  traducción, marcado de bloques, versión; lo mismo corre solo en GitHub), revisar la home y una
+  entrada en staging o en local.
 
 ## Qué NO hacer
 
@@ -66,6 +67,7 @@ templates/       front-page, home, index, single, page, archive, 404
 parts/           header.html, footer.html
 patterns/        Un fichero por sección de la home
 tools/seed.php   Datos de ejemplo (WP-CLI)
+tools/check.php  Comprobación automática de estas reglas (solo PHP; también en .github/workflows)
 assets/          Fuentes, formas, imágenes y un único script propio (js/map.js: carga el mapa al pulsar)
 ```
 
