@@ -91,8 +91,10 @@ function ali_tile( $t ) {
 	if ( '' !== $t['kicker'] ) {
 		$out .= '<!-- wp:paragraph {"className":"ali-eyebrow"} -->' . "\n" . '<p class="ali-eyebrow">' . esc_html( $t['kicker'] ) . "</p>\n<!-- /wp:paragraph -->\n\n";
 	}
-	$lvl  = (int) $t['level'];
-	$out .= '<!-- wp:heading {"level":' . $lvl . '} -->' . "\n" . '<h' . $lvl . ' class="wp-block-heading">' . esc_html( $t['title'] ) . '</h' . $lvl . ">\n<!-- /wp:heading -->\n\n";
+	$lvl = (int) $t['level'];
+	if ( '' !== $t['title'] ) {
+		$out .= '<!-- wp:heading {"level":' . $lvl . '} -->' . "\n" . '<h' . $lvl . ' class="wp-block-heading">' . esc_html( $t['title'] ) . '</h' . $lvl . ">\n<!-- /wp:heading -->\n\n";
+	}
 	if ( '' !== $t['text'] ) {
 		$out .= '<!-- wp:paragraph -->' . "\n" . '<p>' . esc_html( $t['text'] ) . "</p>\n<!-- /wp:paragraph -->\n\n";
 	}

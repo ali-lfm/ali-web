@@ -418,13 +418,12 @@ function ali_scolidaires_project_markup() {
 		)
 	);
 
-	// Mandatory text: it has to be copied word for word from the current site.
+	// Mandatory text: word for word, as on the current site.
 	$subsidy = ali_tile(
 		array(
 			'kicker' => __( 'Scolidaires', 'ali' ),
-			'title'  => __( '[Collez ici, tel quel, le paragraphe d’introduction de Scolidaires avec la mention de la subvention du MEAE (STAFE).]', 'ali' ),
+			'text'   => __( 'Cette initiative de l’association de parents d’élèves du Lycée Français de Madrid («l’ALI») est subventionnée par le Ministère de l’Europe et des Affaires Étrangères (MEAE) à travers le dispositif de Soutien au tissu associatif des Français à l’étranger (STAFE). Nous remercions le MEAE de nous avoir accompagnés dans le lancement de ce projet qui nous tient tant à cœur', 'ali' ),
 			'bg'     => 'infos-pratiques',
-			'level'  => 2,
 		)
 	);
 	$out .= ali_section( __( 'Le projet', 'ali' ), 'cream', $subsidy );
