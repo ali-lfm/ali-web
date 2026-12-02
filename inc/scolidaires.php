@@ -42,7 +42,7 @@ function ali_scolidaires_fiches() {
 			'card'  => __( 'Séjours linguistiques et culturels entre familles', 'ali' ),
 			'intro' => __( 'Des familles du Lycée organisent un séjour culturel et linguistique en France en échange de l’accueil d’un jeune Français pendant les vacances.', 'ali' ),
 			'facts' => array(
-				__( 'Familles du Lycée et familles vivant en France', 'ali' ),
+				__( 'Familles du Lycée et de France', 'ali' ),
 				__( '[À confirmer]', 'ali' ),
 				__( '[Vacances scolaires]', 'ali' ),
 				__( '[France et Madrid]', 'ali' ),

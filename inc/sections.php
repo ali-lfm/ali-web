@@ -139,6 +139,13 @@ function ali_page_header_markup( $h ) {
 		)
 	);
 	$cls = 'ali-page-header is-style-ali-hc-' . esc_attr( $h['style'] );
+	// A word of 11 letters or more would overflow the heading column: use the smaller heading size.
+	foreach ( preg_split( '/[\s’\'-]+/u', $h['title'] . ' ' . $h['accent'] ) as $ali_word ) {
+		if ( mb_strlen( $ali_word ) >= 11 ) {
+			$cls .= ' ali-page-header--long';
+			break;
+		}
+	}
 	$out = '<!-- wp:group {"tagName":"header","align":"full","metadata":{"name":"En-tête de page"},"className":"' . $cls . '","layout":{"type":"constrained"}} -->' . "\n"
 		. '<header class="wp-block-group alignfull ' . $cls . '"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50","top":"var:preset|spacing|40"}}}} -->' . "\n"
 		. '<div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"58%"} -->' . "\n"
