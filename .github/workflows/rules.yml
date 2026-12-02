@@ -1,0 +1,30 @@
+name: Reglas del tema
+
+# Comprueba las reglas de CLAUDE.md en cada PR y en cada cambio de main.
+# Sin dependencias: usa el PHP que ya trae el runner y tools/check.php.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reglas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Comprobar reglas (en una PR, también la versión frente a la base)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            php tools/check.php --base="origin/$BASE_REF"
+          else
+            php tools/check.php
+          fi
