@@ -24,10 +24,10 @@ echo ali_page_header_markup( // phpcs:ignore WordPress.Security.EscapeOutput.Out
 );
 
 $ali_stats = array(
-	array( __( 'Depuis', 'ali' ), __( '[2009]', 'ali' ) ),
-	array( __( 'Familles bénévoles', 'ali' ), __( '[Une vingtaine]', 'ali' ) ),
-	array( __( 'Sites', 'ali' ), __( '[Conde de Orgaz et La Moraleja]', 'ali' ) ),
-	array( __( 'Langues', 'ali' ), __( '[Français et espagnol]', 'ali' ) ),
+	array( __( 'Depuis', 'ali' ), __( '2009', 'ali' ) ),
+	array( __( 'Familles bénévoles', 'ali' ), __( 'Une vingtaine', 'ali' ) ),
+	array( __( 'Sites', 'ali' ), __( 'Conde de Orgaz et La Moraleja', 'ali' ) ),
+	array( __( 'Langues', 'ali' ), __( 'Français et espagnol', 'ali' ) ),
 );
 $ali_tiles = array();
 foreach ( $ali_stats as $ali_stat ) {
