@@ -224,7 +224,7 @@ function ali_more_pages( $current ) {
 			array(
 				'title' => $p[0],
 				'text'  => $p[1],
-				'label' => __( 'Voir →', 'ali' ),
+				'label' => __( 'Voir →', 'ali' ),
 				'href'  => '/' . $slug . '/',
 				'bg'    => 'surface',
 			)

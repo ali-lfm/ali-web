@@ -39,7 +39,7 @@ foreach ( $ali_areas as $ali_area ) {
 			'title' => $ali_area[0],
 			'text'  => __( '[Deux lignes : ce que nous faisons dans ce domaine, avec un exemple concret.]', 'ali' ),
 			/* translators: %s: name of the page where the area can be seen. */
-			'label' => sprintf( __( 'Où le voir : %s →', 'ali' ), $ali_area[1] ),
+			'label' => sprintf( __( 'Où le voir : %s →', 'ali' ), $ali_area[1] ),
 			'href'  => $ali_area[2],
 			'bg'    => $ali_area[3],
 		)
