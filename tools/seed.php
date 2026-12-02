@@ -196,6 +196,7 @@ $ali_pattern_pages = array(
 	'equipe'              => array( 'equipe', 'L’équipe' ),
 	'accompagnement'  => array( 'accompagnement', 'Accompagnement' ),
 	'contact'         => array( 'contact', 'Contact' ),
+	'documents'                 => array( 'documents', 'Documents à télécharger' ),
 	'scolidaires'               => array( 'scolidaires-projet', 'Scolidaires : le projet' ),
 	'scolidaires-education'     => array( 'scolidaires-education', 'Scolidaires : éducation' ),
 	'scolidaires-culture'       => array( 'scolidaires-culture', 'Scolidaires : culture' ),

@@ -3,7 +3,7 @@ Theme Name: ALI
 Theme URI: https://ali.scolidaires.org/
 Description: Thème de blocs de l'ALI (Lycée français de Madrid). Blocs natifs uniquement, sans page builder ni extension.
 Author: ALI
-Version: 0.3.7
+Version: 0.3.8
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -779,4 +779,55 @@ Text Domain: ali
 	border-color: var(--wp--preset--color--accent-mustard);
 	background: var(--wp--preset--color--accent-mustard);
 	color: var(--wp--preset--color--petrol);
+}
+
+/* ---------- Actualités: category filter ---------- */
+
+.ali-filter {
+	gap: 0.5rem;
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+.ali-filter > p,
+.ali-filter .wp-block-categories {
+	margin: 0;
+}
+
+.ali-filter .wp-block-categories {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0;
+}
+
+.ali-filter a {
+	display: inline-block;
+	padding: 0.4rem 1rem;
+	border: 2px solid var(--wp--preset--color--petrol);
+	border-radius: 999px;
+	color: var(--wp--preset--color--petrol);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.ali-filter a:hover,
+.ali-filter .current-cat > a {
+	background: var(--wp--preset--color--petrol);
+	color: var(--wp--preset--color--base);
+}
+
+/* ---------- Documents ---------- */
+
+.ali-doc-list {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+}
+
+.ali-doc-row {
+	color: var(--wp--preset--color--petrol);
+}
+
+.ali-doc-row p {
+	margin: 0;
 }
