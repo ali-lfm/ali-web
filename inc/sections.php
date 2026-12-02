@@ -242,3 +242,60 @@ function ali_more_pages( $current ) {
 	$inner = ali_title( __( 'Pour mieux nous connaître', 'ali' ) ) . ali_grid( $tiles, 4, '12rem' );
 	return ali_section( __( 'Pour mieux nous connaître', 'ali' ), 'cream', $inner );
 }
+
+/**
+ * "Sur cette page" bar: one pill per anchor.
+ *
+ * @param array<int,array{0:string,1:string}> $links Anchor id and label.
+ * @return string Block markup.
+ */
+function ali_anchor_nav( $links ) {
+	$pills = '';
+	foreach ( $links as $link ) {
+		$pills .= "\n\n" . '<!-- wp:paragraph {"className":"ali-anchors__link"} -->' . "\n" . '<p class="ali-anchors__link"><a href="#' . esc_attr( $link[0] ) . '">' . esc_html( $link[1] ) . "</a></p>\n<!-- /wp:paragraph -->";
+	}
+	$label = esc_attr__( 'Sur cette page', 'ali' );
+	return '<!-- wp:group {"tagName":"nav","align":"full","metadata":{"name":"Sur cette page"},"className":"ali-anchors","templateLock":"contentOnly","layout":{"type":"constrained"}} -->' . "\n"
+		. '<nav class="wp-block-group alignfull ali-anchors" aria-label="' . $label . '"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap"}} -->' . "\n"
+		. '<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"ali-eyebrow"} -->' . "\n"
+		. '<p class="ali-eyebrow">' . esc_html__( 'Sur cette page', 'ali' ) . "</p>\n<!-- /wp:paragraph -->" . $pills . "</div>\n<!-- /wp:group --></nav>\n<!-- /wp:group -->\n\n";
+}
+
+/**
+ * One downloadable document: title, small note and the FR / ES buttons.
+ * The buttons point to "#" until someone links the PDF from the media library.
+ *
+ * @param string $title Document title.
+ * @param string $note  Small note (update date, school year…).
+ * @return string Block markup.
+ */
+function ali_doc_row( $title, $note ) {
+	list( $pad_json, $pad_css ) = ali_pad( 40 );
+	$button = static function ( $label ) {
+		return '<!-- wp:button {"className":"is-style-outline"} -->' . "\n" . '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#">' . esc_html( $label ) . "</a></div>\n<!-- /wp:button -->";
+	};
+	return '<!-- wp:group {"className":"ali-doc-row","backgroundColor":"surface","style":{"border":{"radius":"16px"},' . $pad_json . '},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->' . "\n"
+		. '<div class="wp-block-group ali-doc-row has-surface-background-color has-background" style="border-radius:16px;' . $pad_css . '"><!-- wp:group {"layout":{"type":"default"}} -->' . "\n"
+		. '<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"800"}}} -->' . "\n" . '<p style="font-weight:800">' . esc_html( $title ) . "</p>\n<!-- /wp:paragraph -->\n\n"
+		. '<!-- wp:paragraph {"fontSize":"small"} -->' . "\n" . '<p class="has-small-font-size">' . esc_html( $note ) . "</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n"
+		. '<!-- wp:buttons -->' . "\n" . '<div class="wp-block-buttons">' . $button( __( 'FR · PDF ↓', 'ali' ) ) . "\n\n" . $button( __( 'ES · PDF ↓', 'ali' ) ) . "</div>\n<!-- /wp:buttons --></div>\n<!-- /wp:group -->\n\n";
+}
+
+/**
+ * A block of documents with an anchor.
+ *
+ * @param string                              $anchor Anchor id.
+ * @param string                              $title  Section title.
+ * @param array<int,array{0:string,1:string}> $docs   Title and note of each document.
+ * @param string                              $bg     Background token.
+ * @return string Block markup.
+ */
+function ali_doc_section( $anchor, $title, $docs, $bg ) {
+	$rows = '';
+	foreach ( $docs as $doc ) {
+		$rows .= ali_doc_row( $doc[0], $doc[1] );
+	}
+	$list = '<!-- wp:group {"align":"wide","className":"ali-doc-list","layout":{"type":"default"}} -->' . "\n" . '<div class="wp-block-group alignwide ali-doc-list">' . $rows . "</div>\n<!-- /wp:group -->\n\n";
+	return ali_section( $title, $bg, ali_title( $title ) . $list, $anchor, 'ali-docs' );
+}
+
