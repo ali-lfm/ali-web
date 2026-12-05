@@ -31,7 +31,7 @@ RewriteRule ^education/clubs-conversation/?$ https://alilfmadrid.com/scolidaires
 RewriteRule ^education/soutien-scolaire/?$ https://alilfmadrid.com/scolidaires-soutien/ [R=301,L,NE]
 RewriteRule ^education/echanges-linguistiques/?$ https://alilfmadrid.com/scolidaires-echanges/ [R=301,L,NE]
 RewriteRule ^mentions-legales/?$ https://alilfmadrid.com/mentions-legales/ [R=301,L,NE]
-RewriteRule ^politique-de-cookies/?$ https://alilfmadrid.com/politique-de-cookies/ [R=301,L,NE]
+RewriteRule ^politique-de-cookies/?$ https://alilfmadrid.com/cookies/ [R=301,L,NE]
 
 # ---- Entradas con equivalente en la web nueva (no son «noticias») ----
 RewriteRule ^activites-extrascolaires/?$ https://alilfmadrid.com/activites-extrascolaires/ [R=301,L,NE]
