@@ -3,8 +3,8 @@
  * Google Translate through the "googtrans" cookie); this script only drives it from our own links.
  */
 ( function () {
-	var box = document.querySelector( '.ali-lang' );
-	if ( ! box ) {
+	var boxes = document.querySelectorAll( '.ali-lang' );
+	if ( ! boxes.length ) {
 		return;
 	}
 
@@ -45,7 +45,7 @@
 	}
 
 	function mark() {
-		box.querySelectorAll( '[data-lang]' ).forEach( function ( link ) {
+		document.querySelectorAll( '.ali-lang [data-lang]' ).forEach( function ( link ) {
 			if ( link.getAttribute( 'data-lang' ) === current ) {
 				link.setAttribute( 'aria-current', 'true' );
 			} else {
@@ -62,8 +62,8 @@
 		document.cookie = 'googtrans=' + value + '; path=/; domain=.' + host + expires;
 	}
 
-	box.addEventListener( 'click', function ( event ) {
-		var link = event.target.closest( '[data-lang]' );
+	document.addEventListener( 'click', function ( event ) {
+		var link = event.target.closest( '.ali-lang [data-lang]' );
 		if ( ! link ) {
 			return;
 		}
