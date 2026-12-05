@@ -11,6 +11,43 @@
 	var match = document.cookie.match( /(?:^|; )googtrans=\/[^/]*\/([a-zA-Z-]+)/ );
 	var current = match ? match[ 1 ] : 'fr';
 
+	// Brand and untranslatable words stay as they are: Google would turn "Scolidaires" into "escolares".
+	// Editors cannot mark words inside menus or titles, so they are wrapped here before any translation.
+	var protectedWords = /\b(?:Scolidaires|Newsletter|[Kk]ermesse|ALI)\b/g;
+
+	function protect( root ) {
+		var walker = document.createTreeWalker( root, NodeFilter.SHOW_TEXT, {
+			acceptNode: function ( node ) {
+				var parent = node.parentElement;
+				if ( ! parent || parent.closest( 'script, style, textarea, .notranslate, [translate="no"]' ) ) {
+					return NodeFilter.FILTER_REJECT;
+				}
+				protectedWords.lastIndex = 0;
+				return protectedWords.test( node.nodeValue ) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+			}
+		} );
+		var nodes = [];
+		while ( walker.nextNode() ) {
+			nodes.push( walker.currentNode );
+		}
+		nodes.forEach( function ( node ) {
+			var fragment = document.createDocumentFragment();
+			var text = node.nodeValue;
+			var last = 0;
+			text.replace( protectedWords, function ( word, index ) {
+				fragment.appendChild( document.createTextNode( text.slice( last, index ) ) );
+				var span = document.createElement( 'span' );
+				span.className = 'notranslate';
+				span.setAttribute( 'translate', 'no' );
+				span.textContent = word;
+				fragment.appendChild( span );
+				last = index + word.length;
+			} );
+			fragment.appendChild( document.createTextNode( text.slice( last ) ) );
+			node.parentNode.replaceChild( fragment, node );
+		} );
+	}
+
 	function mark() {
 		box.querySelectorAll( '[data-lang]' ).forEach( function ( link ) {
 			if ( link.getAttribute( 'data-lang' ) === current ) {
@@ -49,5 +86,6 @@
 		location.reload();
 	} );
 
+	protect( document.body );
 	mark();
 }() );
