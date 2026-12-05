@@ -11,9 +11,11 @@
 	var match = document.cookie.match( /(?:^|; )googtrans=\/[^/]*\/([a-zA-Z-]+)/ );
 	var current = match ? match[ 1 ] : 'fr';
 
-	// Brand and untranslatable words stay as they are: Google would turn "Scolidaires" into "escolares".
-	// Editors cannot mark words inside menus or titles, so they are wrapped here before any translation.
-	var protectedWords = /\b(?:Scolidaires|Newsletter|[Kk]ermesse|ALI)\b/g;
+	// Google would turn the project name "Scolidaires" into "escolares". Editors cannot mark words inside
+	// menus or titles, so a name that opens a text is wrapped here before any translation. Names in the
+	// middle of a sentence are left alone: Google drops the spaces around a wrapped word there
+	// ("l'ALI est" became "l'ALIest"), which is worse than the mistranslation.
+	var opening = /^(\s*)(Scolidaires|Newsletter)(?![\p{L}\p{N}])/u;
 
 	function protect( root ) {
 		var walker = document.createTreeWalker( root, NodeFilter.SHOW_TEXT, {
@@ -22,8 +24,7 @@
 				if ( ! parent || parent.closest( 'script, style, textarea, .notranslate, [translate="no"]' ) ) {
 					return NodeFilter.FILTER_REJECT;
 				}
-				protectedWords.lastIndex = 0;
-				return protectedWords.test( node.nodeValue ) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+				return opening.test( node.nodeValue ) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
 			}
 		} );
 		var nodes = [];
@@ -31,20 +32,15 @@
 			nodes.push( walker.currentNode );
 		}
 		nodes.forEach( function ( node ) {
-			var fragment = document.createDocumentFragment();
-			var text = node.nodeValue;
-			var last = 0;
-			text.replace( protectedWords, function ( word, index ) {
-				fragment.appendChild( document.createTextNode( text.slice( last, index ) ) );
-				var span = document.createElement( 'span' );
-				span.className = 'notranslate';
-				span.setAttribute( 'translate', 'no' );
-				span.textContent = word;
-				fragment.appendChild( span );
-				last = index + word.length;
-			} );
-			fragment.appendChild( document.createTextNode( text.slice( last ) ) );
-			node.parentNode.replaceChild( fragment, node );
+			var found = node.nodeValue.match( opening );
+			var span = document.createElement( 'span' );
+			span.className = 'notranslate';
+			span.setAttribute( 'translate', 'no' );
+			span.textContent = found[ 2 ];
+			var parent = node.parentNode;
+			parent.insertBefore( document.createTextNode( found[ 1 ] ), node );
+			parent.insertBefore( span, node );
+			node.nodeValue = node.nodeValue.slice( found[ 0 ].length );
 		} );
 	}
 
