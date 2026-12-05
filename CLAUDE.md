@@ -76,6 +76,8 @@ assets/          Fuentes, formas, imágenes y dos scripts propios mínimos (js/m
 
 - Una sola web y un solo dominio; `ali.scolidaires.org` pasará a redirigir con 301.
 - Traducción automática con GTranslate (único plugin de traducción), con el francés por defecto.
+  Versión gratuita (traducción por cookie, misma URL): el español no se indexa. Se activa Search Console y se
+  revisa en fase 2 si hay búsquedas en español antes de pasar a GTranslate de pago o a traducción manual.
 - Formularios con Google Forms embebido; sin pagos en la web en la primera versión.
 - Fase 2 (después de enero): agenda, actividades como tipos de contenido propios, inscripciones,
   roles granulares. No se adelanta trabajo de fase 2 sin acuerdo previo.
