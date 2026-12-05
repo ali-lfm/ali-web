@@ -51,7 +51,7 @@ Lo editan voluntarias sin conocimientos técnicos y lo mantiene una sola persona
 
 - No guardar contraseñas, claves, IPs ni credenciales de ningún tipo en el repositorio, ni en
   README, ni en commits, ni en ejemplos.
-- No añadir plugins, bibliotecas JavaScript (un script propio y mínimo sí, como map.js), CDNs ni fuentes cargadas desde servidores externos
+- No añadir plugins, bibliotecas JavaScript (un script propio y mínimo sí, como map.js o lang.js), CDNs ni fuentes cargadas desde servidores externos
   (las fuentes se alojan en el propio tema).
 - No introducir cambios que solo funcionen si alguien edita la base de datos a mano.
 - No borrar contenido ni usuarios existentes del sitio sin confirmación expresa.
@@ -69,7 +69,7 @@ patterns/        Un fichero por sección de la home
 inc/             sections.php: piezas comunes de las páginas (cabecera, bloques, banda final); scolidaires.php: textos y maquetación de las actividades de Scolidaires
 tools/seed.php   Datos de ejemplo (WP-CLI)
 tools/check.php  Comprobación automática de estas reglas (solo PHP; también en .github/workflows)
-assets/          Fuentes, formas, imágenes y un único script propio (js/map.js: carga el mapa al pulsar)
+assets/          Fuentes, formas, imágenes y dos scripts propios mínimos (js/map.js: carga el mapa al pulsar; js/lang.js: el selector FR | ES maneja GTranslate)
 ```
 
 ## Decisiones ya tomadas
