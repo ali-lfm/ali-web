@@ -1,0 +1,54 @@
+# Redirecciones 301 de la web vieja (ali.scolidaires.org) a la nueva (alilfmadrid.com).
+#
+# DÓNDE VA: en el .htaccess de la web VIEJA (carpeta clickandbuilds/Scolidaires), pegado al principio,
+# ANTES del bloque "# BEGIN WordPress". Se pega el día de la salida (B17), no antes: desde ese momento
+# la web vieja deja de mostrar contenido. Nunca se pega en el .htaccess de la web nueva.
+#
+# QUÉ HACE: cada URL vieja con equivalente va a su página nueva. Todo lo demás (Annonces/Professionnels,
+# Citoyenneté, login y registro, noticias de más de un año, Pronote, enlaces al colegio) va a la MISMA ruta
+# en el dominio nuevo, donde cae en la página 404 del tema, con enlace a la home y al contacto.
+#
+# Antes de pegarlo: probar cada línea de la tabla de abajo en https://ali.scolidaires.org/ con el bloque
+# puesto en staging de pruebas, o al menos con `curl -sI <url-vieja>` el día de la salida.
+# Mantener sincronizado con los slugs de la web nueva (menú en parts/header.html).
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Solo actúa sobre la web vieja: en cualquier otro host se saltan todas las reglas de este bloque.
+RewriteCond %{HTTP_HOST} !^ali\.scolidaires\.org$ [NC]
+RewriteRule ^ - [S=24]
+
+# ---- Páginas migradas ----
+RewriteRule ^$ https://alilfmadrid.com/ [R=301,L,NE]
+RewriteRule ^alilfmadrid/?$ https://alilfmadrid.com/qui-sommes-nous/ [R=301,L,NE]
+RewriteRule ^blog/?$ https://alilfmadrid.com/actualites/ [R=301,L,NE]
+RewriteRule ^contact/?$ https://alilfmadrid.com/contact/ [R=301,L,NE]
+RewriteRule ^sinscrire/?$ https://alilfmadrid.com/adherer/ [R=301,L,NE]
+RewriteRule ^education/?$ https://alilfmadrid.com/scolidaires-education/ [R=301,L,NE]
+RewriteRule ^culture/?$ https://alilfmadrid.com/scolidaires-culture/ [R=301,L,NE]
+RewriteRule ^education/clubs-conversation/?$ https://alilfmadrid.com/scolidaires-clubs-conversation/ [R=301,L,NE]
+RewriteRule ^education/soutien-scolaire/?$ https://alilfmadrid.com/scolidaires-soutien/ [R=301,L,NE]
+RewriteRule ^education/echanges-linguistiques/?$ https://alilfmadrid.com/scolidaires-echanges/ [R=301,L,NE]
+RewriteRule ^mentions-legales/?$ https://alilfmadrid.com/mentions-legales/ [R=301,L,NE]
+RewriteRule ^politique-de-cookies/?$ https://alilfmadrid.com/politique-de-cookies/ [R=301,L,NE]
+
+# ---- Entradas con equivalente en la web nueva (no son «noticias») ----
+RewriteRule ^activites-extrascolaires/?$ https://alilfmadrid.com/activites-extrascolaires/ [R=301,L,NE]
+RewriteRule ^les-bons-plans-en-famille/?$ https://alilfmadrid.com/bons-plans/ [R=301,L,NE]
+RewriteRule ^guide-pour-les-familles-du-lfm/?$ https://alilfmadrid.com/documents/#guide [R=301,L,NE]
+RewriteRule ^bilan-de-notre-association-de-parents-deleves-pour-2022/?$ https://alilfmadrid.com/objectifs-et-bilan/ [R=301,L,NE]
+RewriteRule ^projet-ali-senegal-2/?$ https://alilfmadrid.com/projet-senegal/ [R=301,L,NE]
+RewriteRule ^voyage-solidaire-au-senegal/?$ https://alilfmadrid.com/projet-senegal/ [R=301,L,NE]
+RewriteRule ^british-council-extra-scolaires-au-lfm/?$ https://alilfmadrid.com/british-council/ [R=301,L,NE]
+RewriteRule ^commission-ecole-inclusive-et-ebep/?$ https://alilfmadrid.com/accompagnement/#ebep [R=301,L,NE]
+
+# ---- Categorías ----
+RewriteRule ^category/bons-plans/?$ https://alilfmadrid.com/bons-plans/ [R=301,L,NE]
+RewriteRule ^category/dernieres-nouvelles/?$ https://alilfmadrid.com/actualites/ [R=301,L,NE]
+RewriteRule ^category/outils-2/?$ https://alilfmadrid.com/documents/ [R=301,L,NE]
+# ---- Todo lo demás: misma ruta en el dominio nuevo (cae en la 404 del tema) ----
+# Se deja pasar el acceso al panel de la web vieja para poder entrar a consultarla tras la salida.
+RewriteCond %{REQUEST_URI} !^/wp-(admin|login\.php|json|content/uploads) [NC]
+RewriteRule ^(.*)$ https://alilfmadrid.com/$1 [R=301,L]
+</IfModule>
