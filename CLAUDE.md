@@ -51,7 +51,7 @@ Lo editan voluntarias sin conocimientos técnicos y lo mantiene una sola persona
 
 - No guardar contraseñas, claves, IPs ni credenciales de ningún tipo en el repositorio, ni en
   README, ni en commits, ni en ejemplos.
-- No añadir plugins, bibliotecas JavaScript (un script propio y mínimo sí, como map.js), CDNs ni fuentes cargadas desde servidores externos
+- No añadir plugins, bibliotecas JavaScript (un script propio y mínimo sí, como map.js o lang.js), CDNs ni fuentes cargadas desde servidores externos
   (las fuentes se alojan en el propio tema).
 - No introducir cambios que solo funcionen si alguien edita la base de datos a mano.
 - No borrar contenido ni usuarios existentes del sitio sin confirmación expresa.
@@ -69,13 +69,15 @@ patterns/        Un fichero por sección de la home
 inc/             sections.php: piezas comunes de las páginas (cabecera, bloques, banda final); scolidaires.php: textos y maquetación de las actividades de Scolidaires
 tools/seed.php   Datos de ejemplo (WP-CLI)
 tools/check.php  Comprobación automática de estas reglas (solo PHP; también en .github/workflows)
-assets/          Fuentes, formas, imágenes y un único script propio (js/map.js: carga el mapa al pulsar)
+assets/          Fuentes, formas, imágenes y dos scripts propios mínimos (js/map.js: carga el mapa al pulsar; js/lang.js: el selector FR | ES maneja GTranslate)
 ```
 
 ## Decisiones ya tomadas
 
 - Una sola web y un solo dominio; `ali.scolidaires.org` pasará a redirigir con 301.
 - Traducción automática con GTranslate (único plugin de traducción), con el francés por defecto.
+  Versión gratuita (traducción por cookie, misma URL): el español no se indexa. Se activa Search Console y se
+  revisa en fase 2 si hay búsquedas en español antes de pasar a GTranslate de pago o a traducción manual.
 - Formularios con Google Forms embebido; sin pagos en la web en la primera versión.
 - Fase 2 (después de enero): agenda, actividades como tipos de contenido propios, inscripciones,
   roles granulares. No se adelanta trabajo de fase 2 sin acuerdo previo.

@@ -35,12 +35,23 @@ function ali_enqueue_styles() {
 add_action( 'wp_enqueue_scripts', 'ali_enqueue_styles' );
 
 /**
- * Tiny script (no library) that loads the Google map only when the visitor presses the button.
+ * Tiny scripts (no library): the map loads only when the visitor presses the button, and the
+ * FR | ES switch in the header drives the GTranslate plugin.
  */
 function ali_enqueue_scripts() {
 	wp_enqueue_script(
 		'ali-map',
 		get_theme_file_uri( 'assets/js/map.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	wp_enqueue_script(
+		'ali-lang',
+		get_theme_file_uri( 'assets/js/lang.js' ),
 		array(),
 		wp_get_theme()->get( 'Version' ),
 		array(
