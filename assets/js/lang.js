@@ -37,11 +37,11 @@
 
 	var current = readLang();
 
-	// Google would turn the project name "Scolidaires" into "escolares". Editors cannot mark words inside
+	// Google would turn the project name "Scolidaires" into "escolares" and "Cookies" into "Galletas". Editors cannot mark words inside
 	// menus or titles, so a name that opens a text is wrapped here before any translation. Names in the
 	// middle of a sentence are left alone: Google drops the spaces around a wrapped word there
 	// ("l'ALI est" became "l'ALIest"), which is worse than the mistranslation.
-	var opening = /^(\s*)(Scolidaires|Newsletter)(?![\p{L}\p{N}])/u;
+	var opening = /^(\s*)(Scolidaires|Newsletter|Cookies)(?![\p{L}\p{N}])/u;
 
 	function protect( root ) {
 		var walker = document.createTreeWalker( root, NodeFilter.SHOW_TEXT, {

@@ -157,12 +157,12 @@ function ali_legal_page_markup( $kind ) {
 		$head   = array(
 			'crumbs'  => __( 'Accueil › Cookies', 'ali' ),
 			'eyebrow' => __( 'Cookies', 'ali' ),
-			'title'   => __( 'Ce que ce site', 'ali' ),
-			'accent'  => __( 'charge', 'ali' ),
+			'title'   => __( 'Vos', 'ali' ),
+			'accent'  => __( 'cookies', 'ali' ),
 			'intro'   => __( 'Par défaut, rien. Certaines fonctions font appel à Google, uniquement quand vous les demandez.', 'ali' ),
 		);
 		$blocks = array(
-			array( 'h' => __( 'À l’ouverture du site', 'ali' ) ),
+			array( 'h' => __( 'Au chargement d’une page', 'ali' ) ),
 			__( 'Quand vous ouvrez une page en français, le site ne dépose aucun cookie, n’enregistre rien dans votre navigateur et ne se connecte à aucun service extérieur. Les polices sont hébergées sur le site lui-même.', 'ali' ),
 			array( 'h' => __( 'Ce qui se charge quand vous le demandez', 'ali' ) ),
 			array(
