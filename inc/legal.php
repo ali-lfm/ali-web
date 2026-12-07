@@ -157,8 +157,8 @@ function ali_legal_page_markup( $kind ) {
 		$head   = array(
 			'crumbs'  => __( 'Accueil › Cookies', 'ali' ),
 			'eyebrow' => __( 'Cookies', 'ali' ),
-			'title'   => __( 'Vos', 'ali' ),
-			'accent'  => __( 'cookies', 'ali' ),
+			'title'   => '',
+			'accent'  => __( 'Cookies', 'ali' ),
 			'intro'   => __( 'Par défaut, rien. Certaines fonctions font appel à Google, uniquement quand vous les demandez.', 'ali' ),
 		);
 		$blocks = array(
@@ -174,8 +174,8 @@ function ali_legal_page_markup( $kind ) {
 			),
 			array( 'h' => __( 'Réseaux sociaux et lettre d’information', 'ali' ) ),
 			__( 'Les icônes du pied de page sont de simples liens vers Instagram, WhatsApp, YouTube et la lettre d’information : ils ne déposent rien tant que vous ne cliquez pas.', 'ali' ),
-			array( 'h' => __( 'Gérer ou supprimer les cookies', 'ali' ) ),
-			__( 'Vous pouvez supprimer les cookies depuis les réglages de votre navigateur, à tout moment. Les fonctions ci-dessus continueront de fonctionner, mais la langue choisie ne sera pas conservée.', 'ali' ),
+			array( 'h' => __( 'Gérer vos données de navigation', 'ali' ) ),
+			__( 'Le site ne dépose aucun cookie. Vous pouvez à tout moment effacer les données du site depuis les réglages de votre navigateur : les fonctions ci-dessus continueront de fonctionner, mais la langue choisie ne sera pas conservée.', 'ali' ),
 			array( 'h' => __( 'Contact', 'ali' ) ),
 			/* translators: %s: email. */
 			sprintf( __( 'Pour toute question : %s.', 'ali' ), $d['email'] ),
