@@ -66,7 +66,7 @@ functions.php    Carga de estilos y categoría de patrones «ALI»
 templates/       front-page, home, index, single, page, archive, 404
 parts/           header.html, footer.html
 patterns/        Un fichero por sección de la home
-inc/             sections.php: piezas comunes de las páginas (cabecera, bloques, banda final); scolidaires.php: textos y maquetación de las actividades de Scolidaires; legal.php: textos legales y datos de la asociación
+inc/             sections.php: piezas comunes de las páginas (cabecera, bloques, banda final); scolidaires.php: textos y maquetación de las actividades de Scolidaires; legal.php: textos legales y datos de la asociación; render.php: retoques al mostrar (migas con enlaces, espacio fino en la puntuación francesa)
 tools/seed.php   Datos de ejemplo (WP-CLI)
 tools/redirects.htaccess  Redirecciones 301 de la web vieja a la nueva (se pega en la vieja el día de la salida)
 tools/check.php  Comprobación automática de estas reglas (solo PHP; también en .github/workflows)

@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 require_once get_theme_file_path( 'inc/sections.php' );
 require_once get_theme_file_path( 'inc/scolidaires.php' );
 require_once get_theme_file_path( 'inc/legal.php' );
+require_once get_theme_file_path( 'inc/render.php' );
 
 /**
  * Load style.css in the editor so volunteers see the same thing as visitors.
@@ -122,3 +123,7 @@ function ali_lock_home_sections( $settings, $context ) {
 	return $settings;
 }
 add_filter( 'block_editor_settings_all', 'ali_lock_home_sections', 10, 2 );
+
+// Retoques al mostrar el contenido (ver inc/render.php).
+add_filter( 'render_block_core/paragraph', 'ali_link_crumbs' );
+add_filter( 'render_block', 'ali_french_spaces' );
