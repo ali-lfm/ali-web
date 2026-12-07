@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once get_theme_file_path( 'inc/sections.php' );
 require_once get_theme_file_path( 'inc/scolidaires.php' );
+require_once get_theme_file_path( 'inc/legal.php' );
 
 /**
  * Load style.css in the editor so volunteers see the same thing as visitors.

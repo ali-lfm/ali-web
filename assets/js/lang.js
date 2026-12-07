@@ -1,6 +1,7 @@
 /*
- * FR | ES switch of the header. Translation itself is done by the GTranslate plugin (free version,
- * Google Translate through the "googtrans" cookie); this script only drives it from our own links.
+ * FR | ES switch of the header and footer. Translation itself is done by the GTranslate plugin (free
+ * version 5.x), which keeps the chosen language in localStorage ("__GT_TRANSLATE_LANGS") and translates
+ * the page on load; this script only drives it from our own links and shows the active language.
  */
 ( function () {
 	var boxes = document.querySelectorAll( '.ali-lang' );
@@ -8,14 +9,39 @@
 		return;
 	}
 
-	var match = document.cookie.match( /(?:^|; )googtrans=\/[^/]*\/([a-zA-Z-]+)/ );
-	var current = match ? match[ 1 ] : 'fr';
+	var storeKey = '__GT_TRANSLATE_LANGS';
 
-	// Google would turn the project name "Scolidaires" into "escolares". Editors cannot mark words inside
+	function readLang() {
+		try {
+			var saved = JSON.parse( localStorage.getItem( storeKey ) );
+			if ( saved && 'string' === typeof saved.tgtLang && saved.tgtLang ) {
+				return saved.tgtLang;
+			}
+		} catch ( error ) {
+			// Storage blocked or unreadable: the page stays in French.
+		}
+		return 'fr';
+	}
+
+	function writeLang( lang ) {
+		try {
+			if ( 'fr' === lang ) {
+				localStorage.removeItem( storeKey );
+			} else {
+				localStorage.setItem( storeKey, JSON.stringify( { srcLang: 'fr', tgtLang: lang } ) );
+			}
+		} catch ( error ) {
+			// Nothing to do: without storage the choice is not kept.
+		}
+	}
+
+	var current = readLang();
+
+	// Google would turn the project name "Scolidaires" into "escolares" and "Cookies" into "Galletas". Editors cannot mark words inside
 	// menus or titles, so a name that opens a text is wrapped here before any translation. Names in the
 	// middle of a sentence are left alone: Google drops the spaces around a wrapped word there
 	// ("l'ALI est" became "l'ALIest"), which is worse than the mistranslation.
-	var opening = /^(\s*)(Scolidaires|Newsletter)(?![\p{L}\p{N}])/u;
+	var opening = /^(\s*)(Scolidaires|Newsletter|Cookies)(?![\p{L}\p{N}])/u;
 
 	function protect( root ) {
 		var walker = document.createTreeWalker( root, NodeFilter.SHOW_TEXT, {
@@ -54,14 +80,6 @@
 		} );
 	}
 
-	function setCookie( value ) {
-		var host = location.hostname;
-		var expires = value ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-		document.cookie = 'googtrans=' + value + '; path=/' + expires;
-		document.cookie = 'googtrans=' + value + '; path=/; domain=' + host + expires;
-		document.cookie = 'googtrans=' + value + '; path=/; domain=.' + host + expires;
-	}
-
 	document.addEventListener( 'click', function ( event ) {
 		var link = event.target.closest( '.ali-lang [data-lang]' );
 		if ( ! link ) {
@@ -78,7 +96,7 @@
 			window.doGTranslate( 'fr|' + lang );
 			return;
 		}
-		setCookie( 'fr' === lang ? '' : '/fr/' + lang );
+		writeLang( lang );
 		location.reload();
 	} );
 
