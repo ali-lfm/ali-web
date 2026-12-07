@@ -163,11 +163,11 @@ function ali_legal_page_markup( $kind ) {
 		);
 		$blocks = array(
 			array( 'h' => __( 'À l’ouverture du site', 'ali' ) ),
-			__( 'Quand vous ouvrez une page, le site ne dépose aucun cookie et ne se connecte à aucun service extérieur. Les polices sont hébergées sur le site lui-même.', 'ali' ),
+			__( 'Quand vous ouvrez une page en français, le site ne dépose aucun cookie, n’enregistre rien dans votre navigateur et ne se connecte à aucun service extérieur. Les polices sont hébergées sur le site lui-même.', 'ali' ),
 			array( 'h' => __( 'Ce qui se charge quand vous le demandez', 'ali' ) ),
 			array(
 				'ul' => array(
-					__( 'Traduction en espagnol (Google Translate, via l’extension GTranslate) : en cliquant sur « ES », la page se connecte aux serveurs de Google pour être traduite, et un cookie mémorise la langue choisie (« googtrans »). En cliquant sur « FR », vous revenez au français et ce cookie est supprimé.', 'ali' ),
+					__( 'Traduction en espagnol (Google Translate, via l’extension GTranslate) : en cliquant sur « ES », le texte de la page est envoyé aux serveurs de Google pour être traduit. Votre choix de langue est mémorisé dans le stockage local de votre navigateur (pas de cookie), pour ne pas avoir à le refaire à chaque page. En cliquant sur « FR », vous revenez au français et ce choix est effacé.', 'ali' ),
 					__( 'Carte (Google Maps) sur la page Contact : elle ne se charge que si vous cliquez sur « Afficher la carte ».', 'ali' ),
 					__( 'Formulaires (Google Forms) : ils sont affichés par Google lorsque vous ouvrez la page qui les contient.', 'ali' ),
 				),
