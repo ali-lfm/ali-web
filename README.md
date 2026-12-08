@@ -61,6 +61,8 @@ Jetons définis dans `theme.json` (source : kit de la designer, `00_Kit.pdf`). C
 
 **Titres de l'en-tête de page** (80 px, texte grand, minimum 3:1 autorisé par CLAUDE.md) : mot d'accent sur le fond de l'en-tête. Pétrole 6.4, Violet 5.0, Lavande 4.7 (passent aussi 4.5) ; Framboise 4.4, Jaune clair 4.4, Vert 3.8, Orange 3.5, Moutarde 3.1 (seulement 3:1). Le sur-titre (13 px) doit passer 4.5 : sur ces fonds il garde la couleur du texte.
 
+**Audit du 8 décembre 2026** (toutes les combinaisons réellement utilisées : en-têtes de page, boutons et survols, cartes, sur-titres, pied de page). Tout passe 4.5:1 pour le texte courant et 3:1 pour les titres, sauf deux points corrigés : le survol des boutons d'en-tête moutarde, lavande et jaune (framboise sur transparent : 3.1, 4.0, 4.4) devient pétrole/blanc, et l'anneau de focus clavier prend la couleur du texte de l'en-tête (pétrole sur pétrole était invisible). Marges faibles à ne pas dégrader : sur-titre framboise sur sable 4.6 et sur « communauté » 4.55 ; texte blanc sur orange 4.6.
+
 **Interdit** : texte blanc sur moutarde (1.9:1) ou sur sarcelle (2.7:1) ; accents foncés en couleur de texte sur crème sauf violet, framboise et vert ; l'orange (4.3:1 sur crème) est réservé aux fonds.
 
 Le gris texte `muted` (#3F5A63) sert aux dates et métadonnées.
