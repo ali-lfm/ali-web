@@ -70,6 +70,24 @@
 		} );
 	}
 
+	// Things that must stay as written: e-mail addresses ("scolidaires@…" became "escolidaires@…") and school-level
+	// labels such as "Collège · Lycée", which Google turns into "Escuela secundaria · Preparatoria". Only elements
+	// that contain nothing but the label are marked, so no text is split.
+	var levels = /^(Maternelle|Élémentaire|Primaire|Collège|Lycée)( · (Maternelle|Élémentaire|Primaire|Collège|Lycée))*$/;
+
+	function keep( root ) {
+		root.querySelectorAll( 'a[href^="mailto:"]' ).forEach( function ( link ) {
+			link.classList.add( 'notranslate' );
+			link.setAttribute( 'translate', 'no' );
+		} );
+		root.querySelectorAll( 'p, h2, h3, h4, h5, li, figcaption, strong, span' ).forEach( function ( element ) {
+			if ( ! element.children.length && levels.test( element.textContent.trim() ) ) {
+				element.classList.add( 'notranslate' );
+				element.setAttribute( 'translate', 'no' );
+			}
+		} );
+	}
+
 	function mark() {
 		document.querySelectorAll( '.ali-lang [data-lang]' ).forEach( function ( link ) {
 			if ( link.getAttribute( 'data-lang' ) === current ) {
@@ -101,5 +119,6 @@
 	} );
 
 	protect( document.body );
+	keep( document.body );
 	mark();
 }() );

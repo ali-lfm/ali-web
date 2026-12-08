@@ -87,7 +87,7 @@ $ali_groups = array(
 
 <!-- wp:column {"width":"55%"} -->
 <div class="wp-block-column" style="flex-basis:55%"><!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Formulaire', 'ali' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Envoyez-nous un message', 'ali' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"ali-contact__form-placeholder"} -->
