@@ -3,7 +3,7 @@ Theme Name: ALI
 Theme URI: https://ali.scolidaires.org/
 Description: Thème de blocs de l'ALI (Lycée français de Madrid). Blocs natifs uniquement, sans page builder ni extension.
 Author: ALI
-Version: 0.3.21
+Version: 0.3.22
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -148,7 +148,13 @@ Text Domain: ali
 }
 
 .ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	padding-left: 1rem;
+	/* WordPress gives these links 0.5em 1em with the same specificity: the shorthand overrides all four sides. */
+	padding: 0 0 0 1rem;
+}
+
+/* WordPress also adds 2rem of padding to open submenus with a longer selector: match it so only the 1rem indent remains. */
+.ali-header .wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .has-child .wp-block-navigation__submenu-container {
+	padding: 0;
 }
 
 .ali-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
