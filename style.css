@@ -3,7 +3,7 @@ Theme Name: ALI
 Theme URI: https://ali.scolidaires.org/
 Description: Thème de blocs de l'ALI (Lycée français de Madrid). Blocs natifs uniquement, sans page builder ni extension.
 Author: ALI
-Version: 0.3.22
+Version: 0.3.23
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -120,6 +120,18 @@ Text Domain: ali
 /* Header: "Nous rejoindre" keeps its pill shape and stays on one line. */
 .ali-join .wp-block-button__link {
 	white-space: nowrap;
+}
+
+/* The menu is right-aligned, so WordPress right-aligns every dropdown; on a tablet the first ones then leave the screen on the left. Left-align the first three. */
+.ali-header .wp-block-navigation.items-justified-right .wp-block-navigation__container > .has-child:nth-child(-n+3) > .wp-block-navigation__submenu-container {
+	left: -1px;
+	right: auto;
+}
+
+/* Google sometimes returns a translated menu entry in lower case ("acoso escolar"): every entry starts with a capital. */
+.ali-header .wp-block-navigation-item__label::first-letter,
+.ali-footer__menu li::first-letter {
+	text-transform: uppercase;
 }
 
 /* Mobile menu (overlay): everything left-aligned, compact rows, top-level entries in bold. */
