@@ -24,7 +24,7 @@ function ali_link_crumbs( $content ) {
 		$map[ $area[0] ] = $area[1];
 	}
 	return preg_replace_callback(
-		'#(<p class="ali-page-header__crumbs">)(.*?)(</p>)#s',
+		'#(<p class="[^"]*ali-page-header__crumbs[^"]*">)(.*?)(</p>)#s',
 		function ( $m ) use ( $map ) {
 			$parts = preg_split( '/\s*›\s*/u', $m[2] );
 			$last  = count( $parts ) - 1;
