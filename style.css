@@ -3,7 +3,7 @@ Theme Name: ALI
 Theme URI: https://ali.scolidaires.org/
 Description: Thème de blocs de l'ALI (Lycée français de Madrid). Blocs natifs uniquement, sans page builder ni extension.
 Author: ALI
-Version: 0.3.18
+Version: 0.3.19
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -408,6 +408,17 @@ body {
 	margin-block: 0;
 }
 
+/* Category names of 12-14 letters (ACCOMPAGNEMENT, INFORMATIONS) overflow a phone screen at full size. */
+.ali-archive-header {
+	container-type: inline-size;
+}
+
+.ali-archive-header h1 {
+	font-size: min(var(--wp--preset--font-size--title-1), 8.5cqi);
+	overflow-wrap: break-word;
+	hyphens: manual;
+}
+
 /* Keeps a small gap between title and intro (the reset above removes the layout gap). */
 .ali-archive-header > * + * {
 	margin-block-start: var(--wp--preset--spacing--20);
@@ -606,6 +617,8 @@ body {
 
 .ali-page-header__crumbs a {
 	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
 }
 
 .ali-page-header__intro {
