@@ -3,7 +3,7 @@ Theme Name: ALI
 Theme URI: https://ali.scolidaires.org/
 Description: Thème de blocs de l'ALI (Lycée français de Madrid). Blocs natifs uniquement, sans page builder ni extension.
 Author: ALI
-Version: 0.3.20
+Version: 0.3.21
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -35,6 +35,11 @@ Text Domain: ali
 
 .has-petrol-background-color :where(a, button):focus-visible {
 	outline-color: var(--wp--preset--color--base);
+}
+
+/* Page headers have their own background: the focus ring takes the header text colour (petrol on petrol was invisible). */
+.ali-page-header :where(a, button):focus-visible {
+	outline-color: var(--ali-hc-text);
 }
 
 /* Header, main and footer touch each other. */
@@ -634,6 +639,13 @@ body {
 .ali-page-header .wp-block-button__link:hover {
 	background: transparent;
 	color: var(--ali-hc-btn-bg);
+}
+
+/* On the light headers the raspberry label on a transparent button is below 4.5:1 (3.1, 4.0 and 4.4): invert instead. */
+.ali-page-header:is(.is-style-ali-hc-mustard, .is-style-ali-hc-lavender, .is-style-ali-hc-yellow) .wp-block-button__link:hover {
+	background: var(--wp--preset--color--petrol);
+	color: var(--wp--preset--color--base);
+	border-color: var(--wp--preset--color--petrol);
 }
 
 .ali-photo-header img {
