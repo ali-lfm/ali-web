@@ -127,3 +127,11 @@ add_filter( 'block_editor_settings_all', 'ali_lock_home_sections', 10, 2 );
 // Retoques al mostrar el contenido (ver inc/render.php).
 add_filter( 'render_block_core/paragraph', 'ali_link_crumbs' );
 add_filter( 'render_block', 'ali_french_spaces' );
+add_filter( 'render_block_core/image', 'ali_fix_placeholder_images' );
+add_action( 'wp_head', 'ali_meta_description', 1 );
+
+// WordPress loads a script and styles for old-browser emojis; modern browsers do not need them.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+remove_action( 'admin_print_styles', 'print_emoji_styles' );

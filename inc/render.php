@@ -69,3 +69,46 @@ function ali_french_spaces( $content ) {
 		$content
 	);
 }
+
+/**
+ * Placeholder photos: serve them over https when the site is on https (pages seeded while the
+ * site address was http keep an absolute http URL in the database) and give them their real
+ * size so the page does not jump while they load. Only touches the theme's placeholder image.
+ *
+ * @param string $content Rendered image block.
+ * @return string
+ */
+function ali_fix_placeholder_images( $content ) {
+	if ( false === strpos( $content, 'assets/images/placeholder.svg' ) ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'#<img\b[^>]*assets/images/placeholder\.svg[^>]*>#i',
+		function ( $m ) {
+			$img = $m[0];
+			if ( is_ssl() ) {
+				$img = preg_replace( '#\bsrc="http://#i', 'src="https://', $img );
+			}
+			if ( false === stripos( $img, ' width=' ) ) {
+				$img = preg_replace( '#\s*/?>$#', ' width="1200" height="800" />', $img );
+			}
+			return $img;
+		},
+		$content
+	);
+}
+
+/**
+ * Short description for search engines (no SEO plugin): the page's manual excerpt if it has one,
+ * otherwise the site description.
+ */
+function ali_meta_description() {
+	$text = '';
+	if ( is_singular() && has_excerpt() ) {
+		$text = get_the_excerpt();
+	}
+	if ( '' === $text ) {
+		$text = __( 'ALI : l’association des parents d’élèves du Lycée français de Madrid. Scolidaires, événements, accompagnement et actualités.', 'ali' );
+	}
+	echo '<meta name="description" content="' . esc_attr( wp_strip_all_tags( $text ) ) . '" />' . "\n";
+}
