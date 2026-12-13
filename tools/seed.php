@@ -303,10 +303,10 @@ function ali_seed_image( $slug, $hex, $alt ) {
 $ali_posts = array(
 	array( 'senegal-projet-et-voyage-solidaire', 'Sénégal : projet et voyage solidaire', 'solidarite', true, true, 'Des familles et des élèves du Lycée préparent un voyage solidaire au Sénégal, avec une école partenaire.' ),
 	array( 'scolidaires-soutien-scolaire', 'Scolidaires : soutien scolaire et clubs de conversation', 'education', true, false, 'Des parents bénévoles proposent du soutien scolaire et des clubs de conversation en français et en espagnol.' ),
-	array( 'accompagnement-ebep', 'Accompagner les élèves à besoins éducatifs particuliers', 'accompagnement', true, false, 'Un groupe de parents pour informer et accompagner les familles d’élèves à besoins éducatifs particuliers.' ),
+	array( 'actu-groupe-parents-ebep', 'Accompagner les élèves à besoins éducatifs particuliers', 'accompagnement', true, false, 'Un groupe de parents pour informer et accompagner les familles d’élèves à besoins éducatifs particuliers.' ),
 	array( 'kermesse-appel-benevoles', 'Kermesse : appel aux bénévoles', 'evenements', false, false, 'La kermesse de fin d’année a besoin de vous : stands, jeux, buvette. Inscrivez-vous auprès de l’équipe.' ),
 	array( 'concours-ali-chef', 'Concours ALI-Chef : les inscriptions sont ouvertes', 'evenements', false, false, 'Le concours gastronomique de l’ALI revient. Présentez votre recette en famille.' ),
-	array( 'cafe-accueil-nouvelles-familles', 'Café d’accueil des nouvelles familles', 'evenements', false, false, 'Un moment convivial pour rencontrer d’autres parents et poser toutes vos questions sur le Lycée.' ),
+	array( 'actu-cafe-nouvelles-familles', 'Café d’accueil des nouvelles familles', 'evenements', false, false, 'Un moment convivial pour rencontrer d’autres parents et poser toutes vos questions sur le Lycée.' ),
 	array( 'guide-des-familles', 'Le guide des familles du LFM est disponible', 'infos-pratiques', false, false, 'Calendrier, interlocuteurs, démarches : le guide pratique de l’année, en espagnol et en français.' ),
 	array( 'harcelement-protocole', 'Harcèlement scolaire : le protocole expliqué', 'accompagnement', false, false, 'Qui contacter, comment signaler, quelles étapes : le protocole du Lycée résumé pour les familles.' ),
 	array( 'conseil-etablissement-compte-rendu', 'Conseil d’établissement : compte rendu', 'infos-pratiques', false, false, 'Les points abordés par vos représentants au dernier conseil d’établissement.' ),
