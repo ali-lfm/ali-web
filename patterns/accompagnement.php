@@ -18,7 +18,7 @@ $ali_sections = array(
 		__( 'Si vous pensez que votre enfant subit du harcèlement', 'ali' ),
 		'parents.lfmmadrid.acoso@gmail.com',
 		__( 'Protocole du LFM (PDF) ↓', 'ali' ),
-		'/documents/#institutionnels',
+		'/documents/#protocoles',
 	),
 	array(
 		'ebep',
@@ -26,7 +26,7 @@ $ali_sections = array(
 		__( 'Chaque élève apprend à sa manière', 'ali' ),
 		'parents.lfmmadrid.ebep@gmail.com',
 		__( 'Guide EBEP (PDF) ↓', 'ali' ),
-		'/documents/#guide',
+		'/documents/#ebep',
 	),
 	array(
 		'nouvelles-familles',
