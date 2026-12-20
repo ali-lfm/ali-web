@@ -17,7 +17,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'L’ALI est une association indépendante de parents d’élèves du Lycée français de Madrid. Nous représentons les familles auprès du Lycée, nous les informons sur la vie scolaire et nous animons une communauté de parents engagés.', 'ali' ); ?></p>
+<p><?php esc_html_e( 'Nous sommes l’association indépendante des familles du Lycée. Nous répondons à vos questions, nous écoutons vos propositions, nous les portons là où les décisions se prennent et nous vous informons clairement. Nous ne répondons qu’aux familles.', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

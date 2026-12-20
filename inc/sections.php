@@ -166,7 +166,7 @@ function ali_page_header_markup( $h ) {
 }
 
 /**
- * Closing band with a single button ("Ensemble pour nos enfants" by default).
+ * Closing band with a single button ("Ensemble pour les familles" by default).
  *
  * @param string $kicker Small label.
  * @param string $title  Heading.
@@ -176,7 +176,7 @@ function ali_page_header_markup( $h ) {
  */
 function ali_join_band( $kicker = '', $title = '', $label = '', $href = '/adherer/' ) {
 	$kicker = '' !== $kicker ? $kicker : __( 'Chaque famille compte', 'ali' );
-	$title  = '' !== $title ? $title : __( 'Ensemble pour nos enfants', 'ali' );
+	$title  = '' !== $title ? $title : __( 'Ensemble pour les familles', 'ali' );
 	$label  = '' !== $label ? $label : __( 'Nous rejoindre', 'ali' );
 	$inner  = '<!-- wp:paragraph {"align":"wide","className":"ali-eyebrow"} -->' . "\n" . '<p class="alignwide ali-eyebrow">' . esc_html( $kicker ) . "</p>\n<!-- /wp:paragraph -->\n\n"
 		. '<!-- wp:heading {"level":2,"align":"wide"} -->' . "\n" . '<h2 class="wp-block-heading alignwide">' . esc_html( $title ) . "</h2>\n<!-- /wp:heading -->\n\n"

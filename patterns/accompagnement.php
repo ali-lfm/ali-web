@@ -10,7 +10,7 @@
  * @package ali
  */
 
-// Anchor, kicker, title, "who to write to" (e-mail; '' shows a placeholder). New families and bursaries use the general address until they get their own, button label, PDF label and its target.
+// Anchor, kicker, title, "who to write to" (e-mail; '' shows a placeholder). New families and bursaries use the general address until they get their own, button label, PDF label, its target and the paragraphs.
 $ali_sections = array(
 	array(
 		'harcelement',
@@ -19,6 +19,10 @@ $ali_sections = array(
 		'parents.lfmmadrid.acoso@gmail.com',
 		__( 'Protocole du LFM (PDF) ↓', 'ali' ),
 		'/documents/#protocoles',
+		array(
+			__( 'Votre enfant traverse une période difficile ? Vous n’êtes pas seul. Nous vous expliquons le protocole du Lycée, à qui vous adresser et comment nous vous accompagnons.', 'ali' ),
+			__( 'En France, 15 % des collégiens déclarent s’être sentis harcelés au cours d’une année scolaire.', 'ali' ),
+		),
 	),
 	array(
 		'ebep',
@@ -27,6 +31,9 @@ $ali_sections = array(
 		'parents.lfmmadrid.ebep@gmail.com',
 		__( 'Guide EBEP (PDF) ↓', 'ali' ),
 		'/documents/#ebep',
+		array(
+			__( 'Nous accompagnons les familles d’élèves à besoins éducatifs particuliers : guide des associations de parents, ressources à Madrid et suivi au Lycée.', 'ali' ),
+		),
 	),
 	array(
 		'nouvelles-familles',
@@ -35,6 +42,9 @@ $ali_sections = array(
 		'parents.lfmmadrid@gmail.com',
 		__( 'Guide des familles (PDF) ↓', 'ali' ),
 		'/documents/#guide',
+		array(
+			__( 'Chaque année, de nouvelles familles rejoignent le Lycée, de la maternelle à la terminale. Nous les accueillons autour d’un café en septembre et, si elles le souhaitent, une famille marraine les accompagne.', 'ali' ),
+		),
 	),
 	array(
 		'bourses',
@@ -43,6 +53,9 @@ $ali_sections = array(
 		'parents.lfmmadrid@gmail.com',
 		__( 'Comment la demander (PDF) ↓', 'ali' ),
 		'/documents/#pratique',
+		array(
+			__( 'Nous vous orientons pour demander les bourses du gouvernement français et l’aide de la caisse de solidarité du Lycée. Contact par e-mail, en toute confidentialité.', 'ali' ),
+		),
 	),
 );
 ?>
@@ -106,13 +119,12 @@ $ali_sections = array(
 <h2 class="wp-block-heading"><?php echo esc_html( $ali_s[2] ); ?></h2>
 <!-- /wp:heading -->
 
+<?php foreach ( $ali_s[6] as $ali_p ) : ?>
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[Paragraphe : ce que fait l’ALI sur ce sujet et comment elle aide les familles.]', 'ali' ); ?></p>
+<p><?php echo esc_html( $ali_p ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><?php esc_html_e( '[Paragraphe : les démarches possibles pour une famille et ce qu’elle peut attendre.]', 'ali' ); ?></p>
-<!-- /wp:paragraph --></div>
+<?php endforeach; ?></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"40%"} -->

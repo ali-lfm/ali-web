@@ -17,7 +17,7 @@ echo ali_page_header_markup( // phpcs:ignore WordPress.Security.EscapeOutput.Out
 		'eyebrow' => __( 'Qui sommes-nous ?', 'ali' ),
 		'title'   => __( 'Des parents', 'ali' ),
 		'accent'  => __( 'bénévoles', 'ali' ),
-		'intro'   => __( '[Deux lignes : ce qu’est l’ALI, qui elle représente et ce qui la distingue : la seule liste indépendante de familles du Lycée.]', 'ali' ),
+		'intro'   => __( 'Depuis 2009, des parents bénévoles font en sorte que toutes les familles du Lycée soient informées, écoutées et accompagnées. Nous sommes indépendants, sans cotisation.', 'ali' ),
 		'label'   => __( 'Nous rejoindre', 'ali' ),
 		'href'    => '/adherer/',
 	)
@@ -25,9 +25,9 @@ echo ali_page_header_markup( // phpcs:ignore WordPress.Security.EscapeOutput.Out
 
 $ali_stats = array(
 	array( __( 'Depuis', 'ali' ), __( '2009', 'ali' ) ),
-	array( __( 'Familles bénévoles', 'ali' ), __( 'Une vingtaine', 'ali' ) ),
+	array( __( 'Familles bénévoles', 'ali' ), __( 'Près de vingt', 'ali' ) ),
 	array( __( 'Sites', 'ali' ), __( 'Conde de Orgaz et La Moraleja', 'ali' ) ),
-	array( __( 'Langues', 'ali' ), __( 'Français et espagnol', 'ali' ) ),
+	array( __( 'Conseil d’établissement', 'ali' ), __( '2 sièges sur 6', 'ali' ) ),
 );
 $ali_tiles = array();
 foreach ( $ali_stats as $ali_stat ) {
@@ -45,8 +45,8 @@ echo ali_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscap
 	__( 'Notre histoire', 'ali' ),
 	'base',
 	ali_title( __( 'Comment tout a commencé', 'ali' ), '', __( 'Notre histoire', 'ali' ) )
-	. ali_text( __( '[Paragraphe 1 : comment et pourquoi l’ALI est née.]', 'ali' ) )
-	. ali_text( __( '[Paragraphe 2 : ce qui a changé depuis et où en est l’association aujourd’hui.]', 'ali' ) )
+	. ali_text( __( 'L’ALI est née en 2009 de la volonté de porter un regard et un discours neufs sur notre Lycée. Depuis ses débuts, elle représente les parents de Conde de Orgaz et de La Moraleja, à Alcobendas.', 'ali' ) )
+	. ali_text( __( 'Dix-sept ans plus tard, nous sommes près de vingt parents bénévoles, avec des enfants du primaire et du secondaire, présents dans toutes les instances du Lycée. L’association vit sans subvention ni cotisation. Seul le projet Scolidaires est subventionné, par le ministère de l’Europe et des Affaires étrangères.', 'ali' ) )
 	. ali_text( __( '[Vidéo « Qu’est-ce que l’ALI ? » à intégrer ici.]', 'ali' ) )
 );
 

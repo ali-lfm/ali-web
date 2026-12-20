@@ -15,9 +15,9 @@ echo ali_page_header_markup( // phpcs:ignore WordPress.Security.EscapeOutput.Out
 		'style'   => 'violet',
 		'crumbs'  => __( 'Accueil › L’ALI › Ce que nous faisons', 'ali' ),
 		'eyebrow' => __( 'Ce que nous faisons', 'ali' ),
-		'title'   => __( 'Six domaines,', 'ali' ),
-		'accent'  => __( 'une communauté', 'ali' ),
-		'intro'   => __( '[Deux lignes : l’ALI travaille sur six fronts à la fois, avec un même objectif : que les familles soient informées, représentées et accompagnées.]', 'ali' ),
+		'title'   => __( 'Plus que des messages,', 'ali' ),
+		'accent'  => __( 'des actions', 'ali' ),
+		'intro'   => __( 'Nous représentons les familles dans les instances officielles, pour les bourses et la caisse de solidarité. Nous portons des projets éducatifs et solidaires, accompagnons les familles et organisons des rencontres toute l’année.', 'ali' ),
 		'label'   => __( 'Nous rejoindre', 'ali' ),
 		'href'    => '/adherer/',
 	)
