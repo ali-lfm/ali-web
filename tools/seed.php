@@ -303,6 +303,7 @@ function ali_seed_image( $slug, $hex, $alt ) {
 $ali_posts = array(
 	array( 'senegal-projet-et-voyage-solidaire', 'Sénégal : projet et voyage solidaire', 'solidarite', true, true, 'Des familles et des élèves du Lycée préparent un voyage solidaire au Sénégal, avec une école partenaire.' ),
 	array( 'scolidaires-soutien-scolaire', 'Scolidaires : soutien scolaire et clubs de conversation', 'education', true, false, 'Des parents bénévoles proposent du soutien scolaire et des clubs de conversation en français et en espagnol.' ),
+	array( 'british-council-anglais-a-l-ecole', 'British Council : l’anglais à l’école', 'education', true, false, 'Un partenariat pour renforcer l’anglais en primaire et au collège, avec des examens reconnus.' ),
 	array( 'actu-groupe-parents-ebep', 'Accompagner les élèves à besoins éducatifs particuliers', 'accompagnement', true, false, 'Un groupe de parents pour informer et accompagner les familles d’élèves à besoins éducatifs particuliers.' ),
 	array( 'kermesse-appel-benevoles', 'Kermesse : appel aux bénévoles', 'evenements', false, false, 'La kermesse de fin d’année a besoin de vous : stands, jeux, buvette. Inscrivez-vous auprès de l’équipe.' ),
 	array( 'concours-ali-chef', 'Concours ALI-Chef : les inscriptions sont ouvertes', 'evenements', false, false, 'Le concours gastronomique de l’ALI revient. Présentez votre recette en famille.' ),
