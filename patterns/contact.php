@@ -100,7 +100,7 @@ $ali_groups = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '[Une ligne : comment devenir membre et ce que cela implique.]', 'ali' ); ?></p>
+<p><?php esc_html_e( 'L’ALI n’a ni adhérents ni cotisation : elle représente toutes les familles du Lycée. Vous pouvez nous aider comme bénévole, ou simplement en participant à nos activités.', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
