@@ -147,7 +147,7 @@ $ali_groups = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"align":"wide"} -->
-<p class="alignwide"><?php esc_html_e( '[Adresse du Lycée, à confirmer]', 'ali' ); ?><br><?php esc_html_e( 'Conde de Orgaz et La Moraleja', 'ali' ); ?></p>
+<p class="alignwide"><?php esc_html_e( 'Plaza del Liceo 1, 28043 Madrid', 'ali' ); ?><br><?php esc_html_e( 'Conde de Orgaz et La Moraleja', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"align":"wide"} -->
