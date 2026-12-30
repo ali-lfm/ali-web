@@ -12,7 +12,7 @@ $ali_docs = array(
 	array( __( 'Guide des familles du LFM', 'ali' ), 'PDF · ES / FR' ),
 	array( __( 'Protocole contre le harcèlement scolaire', 'ali' ), 'PDF · ES / FR' ),
 	array( __( 'Guide des besoins éducatifs particuliers (EBEP)', 'ali' ), 'PDF · ES / FR' ),
-	array( __( '[Nouveau document : calendrier, dépliant de l’ALI…]', 'ali' ), 'PDF · ES / FR' ),
+	array( __( 'Déclaration d’intentions 2026-2027', 'ali' ), 'PDF · ES / FR' ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","metadata":{"name":"8. Documents à télécharger"},"templateLock":"contentOnly","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->

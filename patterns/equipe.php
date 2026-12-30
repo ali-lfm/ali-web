@@ -17,7 +17,7 @@ echo ali_page_header_markup( // phpcs:ignore WordPress.Security.EscapeOutput.Out
 		'eyebrow' => __( 'L’équipe', 'ali' ),
 		'title'   => __( 'Qui est', 'ali' ),
 		'accent'  => __( 'qui', 'ali' ),
-		'intro'   => __( '[Une ligne : des parents bénévoles, avec des enfants à tous les niveaux, qui représentent les familles dans les conseils du Lycée.]', 'ali' ),
+		'intro'   => __( 'Des parents bénévoles, avec des enfants au primaire et au secondaire, qui représentent les familles dans les conseils du Lycée.', 'ali' ),
 		'label'   => __( 'Écrivez-nous', 'ali' ),
 		'href'    => '/contact/',
 	)

@@ -10,7 +10,7 @@
  * @package ali
  */
 
-$ali_note = __( 'Actualisé le [date]', 'ali' );
+$ali_note = __( 'En français et en espagnol', 'ali' );
 $ali_year = __( 'Année 2026-2027', 'ali' );
 
 $ali_sets = array(
@@ -20,7 +20,6 @@ $ali_sets = array(
 		array(
 			array( __( 'Statuts de l’ALI', 'ali' ), $ali_note ),
 			array( __( 'Déclaration d’intentions 2026-2027', 'ali' ), $ali_note ),
-			array( __( '[Procès-verbal ou autre document]', 'ali' ), $ali_note ),
 		),
 	),
 	array(
@@ -51,8 +50,8 @@ $ali_sets = array(
 		'menus',
 		__( 'Menus de la cantine', 'ali' ),
 		array(
-			array( __( 'Menu de [mois]', 'ali' ), __( 'Mis à jour chaque mois', 'ali' ) ),
-			array( __( 'Menu de [mois précédent]', 'ali' ), __( 'Archive', 'ali' ) ),
+			array( __( 'Menu du mois', 'ali' ), __( 'Mis à jour chaque mois', 'ali' ) ),
+			array( __( 'Menu du mois précédent', 'ali' ), __( 'Archive', 'ali' ) ),
 		),
 	),
 	array(
