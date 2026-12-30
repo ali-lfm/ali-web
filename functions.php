@@ -135,3 +135,17 @@ remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 remove_action( 'admin_print_styles', 'print_emoji_styles' );
+
+/**
+ * Remitente del correo de WordPress. IONOS rechaza la dirección por defecto
+ * (wordpress@ + dominio del sitio) y sin esto no llega «Mot de passe oublié».
+ */
+function ali_mail_from( $from ) {
+	return 0 === strpos( $from, 'wordpress@' ) ? 'no-reply@scolidaires.org' : $from;
+}
+add_filter( 'wp_mail_from', 'ali_mail_from' );
+
+function ali_mail_from_name( $name ) {
+	return 'WordPress' === $name ? 'ALI' : $name;
+}
+add_filter( 'wp_mail_from_name', 'ali_mail_from_name' );
