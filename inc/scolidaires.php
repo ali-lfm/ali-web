@@ -4,7 +4,7 @@
  * per activity. All of them reuse the pieces in sections.php, and the fiches share one layout:
  * the texts live in the array below, so adding an activity means adding one entry.
  *
- * Whatever is between [square brackets] is still to be written by the team.
+ * An empty fact ('') is not shown. [Square brackets] only remain in the blank layout for new activities.
  *
  * @package ali
  */
@@ -33,7 +33,6 @@ function ali_scolidaires_areas() {
  * @return array<string,array<string,mixed>>
  */
 function ali_scolidaires_fiches() {
-	$todo_line = __( '[Une ligne : ce que c’est et pour qui.]', 'ali' );
 	return array(
 		'scolidaires-echanges'           => array(
 			'area'  => 'education',
@@ -43,20 +42,14 @@ function ali_scolidaires_fiches() {
 			'intro' => __( 'Des familles du Lycée organisent un séjour culturel et linguistique en France en échange de l’accueil d’un jeune Français pendant les vacances.', 'ali' ),
 			'facts' => array(
 				__( 'Familles du Lycée et de France', 'ali' ),
-				__( '[À confirmer]', 'ali' ),
-				__( '[Vacances scolaires]', 'ali' ),
-				__( '[France et Madrid]', 'ali' ),
+				'',
+				__( 'Vacances scolaires', 'ali' ),
+				__( 'France et Madrid', 'ali' ),
 			),
 			'about' => array(
 				__( 'Une famille du Lycée peut organiser un séjour en France pour son enfant, en échange de l’accueil d’un jeune Français chez elle pendant les vacances. Les familles qui vivent en France peuvent aussi chercher une famille espagnole pour un échange.', 'ali' ),
-				__( '[Comment la mise en relation se fait et ce que l’échange apporte aux enfants et aux familles.]', 'ali' ),
+				__( 'Vous nous écrivez, nous cherchons une famille intéressée et vous convenez ensemble des dates. L’immersion est une bonne façon de s’imprégner d’une langue et d’une culture.', 'ali' ),
 			),
-		),
-		'scolidaires-langue-des-signes'  => array(
-			'area'  => 'education',
-			'title' => __( 'Langue', 'ali' ),
-			'accent' => __( 'des signes', 'ali' ),
-			'card'  => $todo_line,
 		),
 		'scolidaires-soutien'            => array(
 			'area'  => 'education',
@@ -66,13 +59,13 @@ function ali_scolidaires_fiches() {
 			'intro' => __( 'Des élèves cherchent de l’aide pour leurs devoirs ; des bénévoles proposent la leur.', 'ali' ),
 			'facts' => array(
 				__( 'Élèves du Lycée', 'ali' ),
-				__( '[Gratuit]', 'ali' ),
-				__( '[Jour et heure]', 'ali' ),
-				__( '[Lieu]', 'ali' ),
+				'',
+				'',
+				'',
 			),
 			'about' => array(
 				__( 'Les bénévoles peuvent être des familles nouvellement arrivées, des enseignants en activité ou des enseignants retraités. Chacun donne le temps qu’il peut.', 'ali' ),
-				__( '[Comment une famille demande de l’aide et comment un bénévole se propose.]', 'ali' ),
+				__( 'Écrivez-nous en précisant si vous cherchez de l’aide ou si vous voulez en proposer, et pour quelle classe.', 'ali' ),
 			),
 		),
 		'scolidaires-clubs-conversation' => array(
@@ -82,19 +75,19 @@ function ali_scolidaires_fiches() {
 			'card'  => __( 'Pratiquer une langue en petits groupes', 'ali' ),
 			'intro' => __( 'Pratiquer le français ou l’espagnol en parlant avec d’autres familles, en petits groupes.', 'ali' ),
 			'facts' => array(
-				__( '[Âges ou familles]', 'ali' ),
-				__( '[Gratuit]', 'ali' ),
-				__( '[Jour et heure]', 'ali' ),
-				__( '[Lieu]', 'ali' ),
+				__( 'Enfants et adultes', 'ali' ),
+				'',
+				'',
+				'',
 			),
 			'about' => array(
 				__( 'Un club réunit de 2 à 4 personnes qui pratiquent une langue étrangère et échangent sur une culture. Les membres choisissent la fréquence, le lieu et les sujets, sans modérateur. La langue change une fois sur deux.', 'ali' ),
-				__( '[Ce que gagne quiconque participe.]', 'ali' ),
+				__( 'On progresse dans une langue, on découvre une culture et on crée des liens d’amitié.', 'ali' ),
 			),
 			'steps' => array(
 				array( __( 'Écrivez-nous', 'ali' ), __( 'Cliquez sur « Je veux participer » : le formulaire de contact s’ouvre.', 'ali' ) ),
-				array( __( 'On vous met en relation', 'ali' ), __( '[Comment les groupes se forment.]', 'ali' ) ),
-				array( __( 'Première séance', 'ali' ), __( '[Quoi apporter et où.]', 'ali' ) ),
+				array( __( 'On vous met en relation', 'ali' ), __( 'Les groupes se forment selon la langue et l’âge.', 'ali' ) ),
+				array( __( 'Première séance', 'ali' ), __( 'La première séance s’organise entre les membres.', 'ali' ) ),
 			),
 		),
 		'scolidaires-lumni'              => array(
@@ -105,13 +98,13 @@ function ali_scolidaires_fiches() {
 			'intro' => __( 'Une plateforme éducative de contenus audiovisuels certifiés, de la maternelle à la terminale.', 'ali' ),
 			'facts' => array(
 				__( 'De la maternelle à la terminale', 'ali' ),
-				__( '[Gratuit]', 'ali' ),
+				__( 'Gratuit', 'ali' ),
 				__( 'À tout moment', 'ali' ),
 				__( 'En ligne', 'ali' ),
 			),
 			'about' => array(
 				__( 'Lancée en mars 2020 par des acteurs de l’audiovisuel public français, Lumni propose des contenus certifiés pour consolider le programme scolaire.', 'ali' ),
-				__( '[Comment les familles peuvent s’en servir à la maison.]', 'ali' ),
+				__( 'Les élèves y trouvent des vidéos et des contenus pour réviser, classés par niveau.', 'ali' ),
 			),
 			'links' => array(
 				array( __( 'Visiter Lumni', 'ali' ), 'https://www.lumni.fr/' ),
@@ -127,8 +120,8 @@ function ali_scolidaires_fiches() {
 			'intro' => __( 'Où retrouver la culture française à Madrid et ailleurs en Espagne.', 'ali' ),
 			'facts' => array(
 				__( 'Toute la famille', 'ali' ),
-				__( '[Variable]', 'ali' ),
-				__( '[Toute l’année]', 'ali' ),
+				'',
+				'',
 				__( 'Madrid et Espagne', 'ali' ),
 			),
 			'about' => array(
@@ -151,13 +144,13 @@ function ali_scolidaires_fiches() {
 			'intro' => __( 'Des clubs de lecture à Madrid, en espagnol et en français.', 'ali' ),
 			'facts' => array(
 				__( 'Enfants et adultes', 'ali' ),
-				__( '[Variable]', 'ali' ),
-				__( '[Jour et heure]', 'ali' ),
+				'',
+				'',
 				__( 'Bibliothèques et Institut français', 'ali' ),
 			),
 			'about' => array(
 				__( 'Les bibliothèques publiques de la Communauté de Madrid proposent des clubs de lecture en espagnol. L’Institut français en propose en français, pour les enfants comme pour les adultes.', 'ali' ),
-				__( '[Les clubs que les familles de l’ALI recommandent.]', 'ali' ),
+				__( 'La Chiquiteca, à l’Institut français, pour les enfants ; les clubs des bibliothèques à partir de 14 ans.', 'ali' ),
 			),
 			'links' => array(
 				array( __( 'Institut français de Madrid', 'ali' ), 'https://www.institutfrancais.es/madrid/' ),
@@ -173,7 +166,7 @@ function ali_scolidaires_fiches() {
 			'intro' => __( 'Des médias en français que l’on peut suivre depuis l’Espagne.', 'ali' ),
 			'facts' => array(
 				__( 'Toute la famille', 'ali' ),
-				__( '[Gratuit]', 'ali' ),
+				'',
 				__( 'À tout moment', 'ali' ),
 				__( 'En ligne et à la télévision', 'ali' ),
 			),
@@ -192,7 +185,12 @@ function ali_scolidaires_fiches() {
 			'area'  => 'culture',
 			'title' => __( 'Plans', 'ali' ),
 			'accent' => __( 'en famille', 'ali' ),
-			'card'  => __( '[Une ligne : ce que l’on y trouve.]', 'ali' ),
+			'card'  => __( 'Des idées de sorties et de centres de vacances', 'ali' ),
+			'intro' => __( 'Des idées de sorties et de centres de vacances pour les familles.', 'ali' ),
+			'facts' => array( __( 'Toute la famille', 'ali' ), '', '', '' ),
+			'about' => array( __( 'Des propositions à partager en famille, à Madrid et ailleurs.', 'ali' ) ),
+			'steps' => array(),
+			'cta'   => array( __( 'Nous contacter', 'ali' ), '/contact/' ),
 		),
 	);
 }
@@ -233,8 +231,7 @@ function ali_scolidaires_fiche_defaults() {
 function ali_scolidaires_default_steps() {
 	return array(
 		array( __( 'Écrivez-nous', 'ali' ), __( 'Cliquez sur « Je veux participer » : le formulaire de contact s’ouvre.', 'ali' ) ),
-		array( __( 'On vous répond', 'ali' ), __( '[Ce qui se passe ensuite et en combien de temps.]', 'ali' ) ),
-		array( __( 'Premier rendez-vous', 'ali' ), __( '[Quoi apporter et où.]', 'ali' ) ),
+		array( __( 'On vous répond', 'ali' ), __( 'Nous vous répondons par e-mail et nous vous mettons en contact avec la bonne personne.', 'ali' ) ),
 	);
 }
 
@@ -315,6 +312,9 @@ function ali_scolidaires_fiche_markup( $slug = '' ) {
 	$labels = array( __( 'Pour qui', 'ali' ), __( 'Prix', 'ali' ), __( 'Quand', 'ali' ), __( 'Où', 'ali' ) );
 	$tiles  = array();
 	foreach ( $labels as $i => $label ) {
+		if ( '' === $f['facts'][ $i ] ) {
+			continue;
+		}
 		$tiles[] = ali_tile(
 			array(
 				'kicker' => $label,
@@ -323,7 +323,9 @@ function ali_scolidaires_fiche_markup( $slug = '' ) {
 			)
 		);
 	}
-	$out .= ali_section( __( 'En bref', 'ali' ), 'cream', ali_grid( $tiles, 4, '12rem' ) );
+	if ( $tiles ) {
+		$out .= ali_section( __( 'En bref', 'ali' ), 'cream', ali_grid( $tiles, 4, '12rem' ) );
+	}
 
 	// What it is.
 	$inner = ali_title( __( 'De quoi s’agit-il ?', 'ali' ), '', $name );
@@ -376,8 +378,8 @@ function ali_scolidaires_area_markup( $area ) {
 	$areas = ali_scolidaires_areas();
 	$a     = $areas[ $area ];
 	$head  = array(
-		'education' => array( __( 'Apprendre', 'ali' ), __( 'ensemble', 'ali' ), __( '[Deux lignes : ce que Scolidaires propose pour accompagner la scolarité des enfants.]', 'ali' ) ),
-		'culture'   => array( __( 'Profiter de', 'ali' ), __( 'la culture', 'ali' ), __( '[Deux lignes : où retrouver la culture française et francophone depuis Madrid.]', 'ali' ) ),
+		'education' => array( __( 'Apprendre', 'ali' ), __( 'ensemble', 'ali' ), __( 'Du soutien, des échanges et de la conversation pour accompagner la scolarité des enfants, dans les deux langues.', 'ali' ) ),
+		'culture'   => array( __( 'Profiter de', 'ali' ), __( 'la culture', 'ali' ), __( 'Centres culturels, clubs de lecture et médias : la culture française et francophone à portée de main depuis Madrid.', 'ali' ) ),
 	);
 	$out   = ali_page_header_markup(
 		array(

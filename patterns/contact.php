@@ -42,7 +42,7 @@ $ali_groups = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"ali-page-header__intro"} -->
-<p class="ali-page-header__intro"><?php esc_html_e( '[Une ligne : qui répond, sous quel délai, et qu’on peut écrire en français ou en espagnol.]', 'ali' ); ?></p>
+<p class="ali-page-header__intro"><?php esc_html_e( 'Des parents bénévoles vous lisent. Vous pouvez nous écrire en français ou en espagnol.', 'ali' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -91,7 +91,7 @@ $ali_groups = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"ali-contact__form-placeholder"} -->
-<p class="ali-contact__form-placeholder"><?php esc_html_e( '[Formulaire Google à intégrer ici : nom, courriel, sujet, message et acceptation de la politique de confidentialité.]', 'ali' ); ?></p>
+<p class="ali-contact__form-placeholder"><?php esc_html_e( 'Pour l’instant, écrivez-nous à l’une des adresses de cette page.', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"ali-contact__join","templateLock":"contentOnly","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
@@ -148,10 +148,6 @@ $ali_groups = array(
 
 <!-- wp:paragraph {"align":"wide"} -->
 <p class="alignwide"><?php esc_html_e( 'Plaza del Liceo 1, 28043 Madrid', 'ali' ); ?><br><?php esc_html_e( 'Conde de Orgaz et La Moraleja', 'ali' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"align":"wide"} -->
-<p class="alignwide"><?php esc_html_e( '[Une ligne : où et quand on peut parler à l’ALI en personne.]', 'ali' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->

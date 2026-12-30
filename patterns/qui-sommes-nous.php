@@ -15,9 +15,9 @@ echo ali_page_header_markup( // phpcs:ignore WordPress.Security.EscapeOutput.Out
 		'style'   => 'petrol',
 		'crumbs'  => __( 'Accueil › L’ALI › Qui sommes-nous ?', 'ali' ),
 		'eyebrow' => __( 'Qui sommes-nous ?', 'ali' ),
-		'title'   => __( 'Des parents', 'ali' ),
-		'accent'  => __( 'bénévoles', 'ali' ),
-		'intro'   => __( 'Depuis 2009, des parents bénévoles font en sorte que toutes les familles du Lycée soient informées, écoutées et accompagnées. Nous sommes indépendants, sans cotisation.', 'ali' ),
+		'title'   => __( 'Les familles,', 'ali' ),
+		'accent'  => __( 'notre raison d’être', 'ali' ),
+		'intro'   => __( 'Depuis 2009, des parents bénévoles consacrent leur temps à représenter, écouter et accompagner les familles du Lycée.', 'ali' ),
 		'label'   => __( 'Nous rejoindre', 'ali' ),
 		'href'    => '/adherer/',
 	)
@@ -47,20 +47,36 @@ echo ali_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscap
 	ali_title( __( 'Comment tout a commencé', 'ali' ), '', __( 'Notre histoire', 'ali' ) )
 	. ali_text( __( 'L’ALI est née en 2009 de la volonté de porter un regard et un discours neufs sur notre Lycée. Depuis ses débuts, elle représente les parents de Conde de Orgaz et de La Moraleja, à Alcobendas.', 'ali' ) )
 	. ali_text( __( 'Dix-sept ans plus tard, nous sommes près de vingt parents bénévoles, avec des enfants du primaire et du secondaire, présents dans toutes les instances du Lycée. L’association vit sans subvention ni cotisation. Seul le projet Scolidaires est subventionné, par le ministère de l’Europe et des Affaires étrangères.', 'ali' ) )
-	. ali_text( __( '[Vidéo « Qu’est-ce que l’ALI ? » à intégrer ici.]', 'ali' ) )
+	. ali_grid(
+		array(
+			ali_tile(
+				array(
+					'title' => __( 'Indépendants, sans cotisation', 'ali' ),
+					'text'  => __( 'Notre indépendance nous permet de représenter les familles en toute liberté.', 'ali' ),
+					'bg'    => 'ali-communaute',
+				)
+			),
+		),
+		1
+	)
 );
 
-$ali_steps = array();
-for ( $ali_i = 0; $ali_i < 4; $ali_i++ ) {
+$ali_milestones = array(
+	array( '2009', __( 'Naissance de l’ALI', 'ali' ) ),
+	array( '2026', __( 'Voyage solidaire au Sénégal', 'ali' ) ),
+	array( '2027', __( 'Un nouveau site pour l’ALI', 'ali' ) ),
+);
+$ali_steps      = array();
+foreach ( $ali_milestones as $ali_milestone ) {
 	$ali_steps[] = ali_tile(
 		array(
-			'kicker' => __( '[Année]', 'ali' ),
-			'title'  => __( '[Ce qui s’est passé]', 'ali' ),
+			'kicker' => $ali_milestone[0],
+			'title'  => $ali_milestone[1],
 			'bg'     => 'surface',
 		)
 	);
 }
-echo ali_section( __( 'Notre parcours', 'ali' ), 'cream', ali_title( __( 'Notre parcours', 'ali' ) ) . ali_grid( $ali_steps, 4, '12rem' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo ali_section( __( 'Notre parcours', 'ali' ), 'cream', ali_title( __( 'Notre parcours', 'ali' ) ) . ali_grid( $ali_steps, 3, '12rem' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 echo ali_join_band(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo ali_more_pages( 'qui-sommes-nous' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

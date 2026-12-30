@@ -23,21 +23,21 @@ echo ali_page_header_markup( // phpcs:ignore WordPress.Security.EscapeOutput.Out
 	)
 );
 
-// Title, where to see it, link, colour (same tokens as the categories).
+// Title, where to see it, link, colour (same tokens as the categories), text.
 $ali_areas = array(
-	array( __( 'Nous représentons les familles', 'ali' ), __( 'L’équipe', 'ali' ), '/equipe/', 'ali-communaute' ),
-	array( __( 'Nous veillons à la qualité éducative', 'ali' ), __( 'Scolidaires', 'ali' ), '/scolidaires/', 'education' ),
-	array( __( 'Nous portons des projets solidaires', 'ali' ), __( 'Projets', 'ali' ), '/projets/', 'solidarite' ),
-	array( __( 'Nous accompagnons sur les sujets sensibles', 'ali' ), __( 'Accompagnement', 'ali' ), '/accompagnement/', 'accompagnement' ),
-	array( __( 'Nous organisons rencontres et fêtes', 'ali' ), __( 'Événements', 'ali' ), '/category/evenements/', 'evenements' ),
-	array( __( 'Nous informons sur la vie du Lycée', 'ali' ), __( 'Documents', 'ali' ), '/documents/', 'infos-pratiques' ),
+	array( __( 'Nous représentons les familles', 'ali' ), __( 'L’équipe', 'ali' ), '/equipe/', 'ali-communaute', __( 'Nous siégeons dans les conseils du Lycée et nous y portons la voix des familles.', 'ali' ) ),
+	array( __( 'Nous veillons à la qualité éducative', 'ali' ), __( 'Scolidaires', 'ali' ), '/scolidaires/', 'education', __( 'Nous suivons ce qui touche la vie scolaire : les langues, la cantine, la chaleur en classe, les activités extrascolaires.', 'ali' ) ),
+	array( __( 'Nous portons des projets solidaires', 'ali' ), __( 'Projets', 'ali' ), '/projets/', 'solidarite', __( 'Avec des familles et des élèves, nous portons le projet ALI Sénégal et ses voyages solidaires.', 'ali' ) ),
+	array( __( 'Nous accompagnons sur les sujets sensibles', 'ali' ), __( 'Accompagnement', 'ali' ), '/accompagnement/', 'accompagnement', __( 'Harcèlement, besoins éducatifs particuliers : nous écoutons les familles et nous les orientons.', 'ali' ) ),
+	array( __( 'Nous organisons rencontres et fêtes', 'ali' ), __( 'Événements', 'ali' ), '/category/evenements/', 'evenements', __( 'Accueil des nouvelles familles, fête de Noël des plus petits, fête des Terminales : des moments pour se retrouver.', 'ali' ) ),
+	array( __( 'Nous informons sur la vie du Lycée', 'ali' ), __( 'Documents', 'ali' ), '/documents/', 'infos-pratiques', __( 'Nous informons les familles sur la vie du Lycée et nous rassemblons les documents utiles.', 'ali' ) ),
 );
 $ali_tiles = array();
 foreach ( $ali_areas as $ali_area ) {
 	$ali_tiles[] = ali_tile(
 		array(
 			'title' => $ali_area[0],
-			'text'  => __( '[Deux lignes : ce que nous faisons dans ce domaine, avec un exemple concret.]', 'ali' ),
+			'text'  => $ali_area[4],
 			/* translators: %s: name of the page where the area can be seen. */
 			'label' => sprintf( __( 'Où le voir : %s →', 'ali' ), $ali_area[1] ),
 			'href'  => $ali_area[2],
