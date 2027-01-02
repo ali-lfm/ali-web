@@ -136,5 +136,3 @@ function ali_hide_draft_links( $content, $block ) {
 	$page = get_page_by_path( $m[1] );
 	return ( $page && 'publish' !== $page->post_status ) ? '' : $content;
 }
-add_filter( 'render_block_core/navigation-link', 'ali_hide_draft_links', 10, 2 );
-add_filter( 'render_block_core/list-item', 'ali_hide_draft_links', 10, 2 );
