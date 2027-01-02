@@ -149,3 +149,7 @@ function ali_mail_from_name( $name ) {
 	return 'WordPress' === $name ? 'ALI' : $name;
 }
 add_filter( 'wp_mail_from_name', 'ali_mail_from_name' );
+
+// Menu and footer links to draft pages are not shown (inc/render.php).
+add_filter( 'render_block_core/navigation-link', 'ali_hide_draft_links', 10, 2 );
+add_filter( 'render_block_core/list-item', 'ali_hide_draft_links', 10, 2 );
