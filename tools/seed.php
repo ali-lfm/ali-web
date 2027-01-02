@@ -200,6 +200,7 @@ $ali_pattern_pages = array(
 	'adherer'                   => array( 'adherer', 'Rejoindre l’ALI' ),
 	'projets'                   => array( 'projets', 'Projets de l’ALI' ),
 	'projet-senegal'            => array( 'projet-senegal', 'Projet Sénégal' ),
+	'cafe-daccueil'             => array( 'cafe-daccueil', 'Café d’accueil' ),
 	'documents'                 => array( 'documents', 'Documents à télécharger' ),
 	'mentions-legales'          => array( 'legal-mentions-legales', 'Mentions légales' ),
 	'confidentialite'           => array( 'legal-confidentialite', 'Politique de confidentialité' ),

@@ -112,3 +112,29 @@ function ali_meta_description() {
 	}
 	echo '<meta name="description" content="' . esc_attr( wp_strip_all_tags( $text ) ) . '" />' . "\n";
 }
+
+/**
+ * Hides menu and footer links to pages that are not published yet. An empty page is kept as a draft:
+ * its link comes back by itself the day someone publishes it, with no change to the theme.
+ *
+ * @param string $content Rendered block.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function ali_hide_draft_links( $content, $block ) {
+	if ( 'core/navigation-link' === $block['blockName'] ) {
+		$url = isset( $block['attrs']['url'] ) ? $block['attrs']['url'] : '';
+	} elseif ( preg_match( '#^\s*<li[^>]*><a href="([^"]+)"[^>]*>[^<]*</a></li>\s*$#', $content, $m ) ) {
+		$url = $m[1];
+	} else {
+		return $content;
+	}
+	// Only the theme's own relative page links (/slug/); anchors and external links are left alone.
+	if ( ! preg_match( '#^/([a-z0-9-]+)/$#', $url, $m ) ) {
+		return $content;
+	}
+	$page = get_page_by_path( $m[1] );
+	return ( $page && 'publish' !== $page->post_status ) ? '' : $content;
+}
+add_filter( 'render_block_core/navigation-link', 'ali_hide_draft_links', 10, 2 );
+add_filter( 'render_block_core/list-item', 'ali_hide_draft_links', 10, 2 );
